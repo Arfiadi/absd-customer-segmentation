@@ -317,15 +317,20 @@ def create_value_engagement_scatter(df: pd.DataFrame) -> go.Figure:
         persona = CLUSTER_PERSONAS.get(c_id, {"name": f"Cluster {c_id}", "color": "#888888", "emoji": "👤"})
         n_cust = int(row["Customer_Count"])
 
-        # Posisikan teks label agar tidak saling tumpang tindih
+        # Posisikan teks label secara strategis pada kuadran masing-masing
+        # agar tidak tumpang tindih dengan marker maupun label cluster lain:
+        # C0 (x:6, y:100): di atas titiknya sendiri (top center), jauh di kiri C3
+        # C3 (x:16, y:674): di kanan-bawah (bottom right), kuadran kosong tanpa cluster lain
+        # C1 (x:19, y:1153): di kiri titiknya (middle left), aman dari C2 (di atas) & C3 (di bawah)
+        # C2 (x:20, y:1526): di atas titiknya (top center), puncak tertinggi grafik
         if c_id == 0:
-            text_pos = "top right"
+            text_pos = "top center"
         elif c_id == 1:
-            text_pos = "bottom center"
+            text_pos = "middle left"
         elif c_id == 2:
-            text_pos = "top right"
-        else:
-            text_pos = "bottom center"
+            text_pos = "top center"
+        else:  # c_id == 3
+            text_pos = "bottom right"
 
         fig.add_trace(
             go.Scatter(
@@ -362,7 +367,7 @@ def create_value_engagement_scatter(df: pd.DataFrame) -> go.Figure:
         xaxis=dict(
             title="Total Transaksi (Engagement)",
             gridcolor="rgba(255,255,255,0.08)",
-            range=[-1, max_x + 6],
+            range=[-1, max_x + 5],
             zeroline=True,
             zerolinecolor="rgba(255,255,255,0.15)",
         ),
