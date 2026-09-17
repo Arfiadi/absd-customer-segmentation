@@ -317,8 +317,15 @@ def create_value_engagement_scatter(df: pd.DataFrame) -> go.Figure:
         persona = CLUSTER_PERSONAS.get(c_id, {"name": f"Cluster {c_id}", "color": "#888888", "emoji": "👤"})
         n_cust = int(row["Customer_Count"])
 
-        # Posisikan teks label agar tidak menabrak sumbu kiri
-        text_pos = "top right" if c_id == 0 else "top center"
+        # Posisikan teks label agar tidak saling tumpang tindih
+        if c_id == 0:
+            text_pos = "top right"
+        elif c_id == 1:
+            text_pos = "bottom center"
+        elif c_id == 2:
+            text_pos = "top right"
+        else:
+            text_pos = "bottom center"
 
         fig.add_trace(
             go.Scatter(
