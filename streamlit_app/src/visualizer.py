@@ -297,7 +297,8 @@ def create_value_engagement_scatter(df: pd.DataFrame) -> go.Figure:
     """
     Membuat Scatter Plot 2D perbandingan Value (Average Spent) vs Engagement (Average Purchases).
     Mematuhi prinsip SWD Bab 2: Ukuran marker seragam untuk menghindari distorsi luasan,
-    dengan label teks langsung pada tiap titik data.
+    dengan label teks langsung pada tiap titik data dan menonaktifkan legenda untuk
+    menghilangkan clutter serta mencegah tumpang tindih.
     """
     required_cols = ["Cluster", "Total_Spent", "Total_Purchases"]
     if not all(col in df.columns for col in required_cols):
@@ -316,14 +317,18 @@ def create_value_engagement_scatter(df: pd.DataFrame) -> go.Figure:
         persona = CLUSTER_PERSONAS.get(c_id, {"name": f"Cluster {c_id}", "color": "#888888", "emoji": "👤"})
         n_cust = int(row["Customer_Count"])
 
+        # Posisikan teks label agar tidak menabrak sumbu kiri
+        text_pos = "top right" if c_id == 0 else "top center"
+
         fig.add_trace(
             go.Scatter(
                 x=[row["Avg_Purchases"]],
                 y=[row["Avg_Spent"]],
                 mode="markers+text",
                 name=f"C{c_id}: {persona['name']}",
-                text=[f" <b>C{c_id}: {persona['name']}</b> ({n_cust:,} users)"],
-                textposition="top center",
+                showlegend=False,
+                text=[f"<b>C{c_id}: {persona['name']}</b><br>({n_cust:,} users)"],
+                textposition=text_pos,
                 textfont=dict(color="#FAFAFA", size=11, family="Inter, sans-serif"),
                 marker=dict(
                     color=persona["color"],
@@ -346,17 +351,18 @@ def create_value_engagement_scatter(df: pd.DataFrame) -> go.Figure:
     _apply_defaults(
         fig,
         title="Value vs. Engagement (Spending vs. Purchases)",
+        showlegend=False,
         xaxis=dict(
             title="Rata-rata Total Transaksi (Engagement)",
             gridcolor="rgba(255,255,255,0.08)",
-            range=[0, max_x * 1.3],
+            range=[-1, max_x + 6],
             zeroline=True,
             zerolinecolor="rgba(255,255,255,0.15)",
         ),
         yaxis=dict(
             title="Rata-rata Total Pengeluaran ($) (Value)",
             gridcolor="rgba(255,255,255,0.08)",
-            range=[0, max_y * 1.25],
+            range=[0, max_y * 1.3],
             zeroline=True,
             zerolinecolor="rgba(255,255,255,0.15)",
         ),
