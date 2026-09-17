@@ -367,7 +367,7 @@ def create_value_engagement_scatter(df: pd.DataFrame) -> go.Figure:
             zerolinecolor="rgba(255,255,255,0.15)",
         ),
         height=310,
-        margin=dict(l=50, r=40, t=50, b=50),
+        margin=dict(l=60, r=40, t=70, b=50),
     )
     return fig
 
@@ -431,7 +431,7 @@ def create_product_composition_bar(df: pd.DataFrame) -> go.Figure:
             gridcolor="rgba(0,0,0,0)",
         ),
         height=310,
-        margin=dict(l=40, r=30, t=50, b=40),
+        margin=dict(l=40, r=30, t=80, b=40),
         legend=dict(
             orientation="h",
             yanchor="bottom",
@@ -530,7 +530,7 @@ def create_behavioral_bar(df: pd.DataFrame, cluster_id: int) -> go.Figure:
             gridcolor="rgba(0,0,0,0)",
         ),
         height=310,
-        margin=dict(l=40, r=40, t=50, b=40),
+        margin=dict(l=40, r=40, t=80, b=40),
         legend=dict(
             orientation="h",
             yanchor="bottom",
