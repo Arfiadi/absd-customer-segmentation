@@ -93,8 +93,8 @@ def create_cluster_bar(df: pd.DataFrame) -> go.Figure:
             gridcolor="rgba(255,255,255,0.1)",
             range=[0, max_count * 1.15],
         ),
-        height=420,
-        margin=dict(l=50, r=40, t=80, b=60),
+        height=310,
+        margin=dict(l=40, r=30, t=50, b=40),
     )
     return fig
 
@@ -283,8 +283,8 @@ def create_revenue_bar(df: pd.DataFrame) -> go.Figure:
             title="",
             gridcolor="rgba(0,0,0,0)",
         ),
-        height=420,
-        margin=dict(l=40, r=60, t=80, b=50),
+        height=310,
+        margin=dict(l=30, r=50, t=50, b=40),
     )
     return fig
 
@@ -366,8 +366,8 @@ def create_value_engagement_scatter(df: pd.DataFrame) -> go.Figure:
             zeroline=True,
             zerolinecolor="rgba(255,255,255,0.15)",
         ),
-        height=420,
-        margin=dict(l=60, r=40, t=80, b=60),
+        height=310,
+        margin=dict(l=50, r=40, t=50, b=50),
     )
     return fig
 
@@ -430,8 +430,8 @@ def create_product_composition_bar(df: pd.DataFrame) -> go.Figure:
             title="Cluster",
             gridcolor="rgba(0,0,0,0)",
         ),
-        height=420,
-        margin=dict(l=50, r=40, t=80, b=60),
+        height=310,
+        margin=dict(l=40, r=30, t=50, b=40),
         legend=dict(
             orientation="h",
             yanchor="bottom",

@@ -29,16 +29,16 @@ def render(df: pd.DataFrame) -> None:
         """
         <div style="
             background: linear-gradient(135deg, rgba(108,99,255,0.15), rgba(78,205,196,0.1));
-            border-left: 5px solid #6C63FF;
-            border-radius: 8px;
-            padding: 16px 20px;
-            margin-bottom: 24px;
+            border-left: 4px solid #6C63FF;
+            border-radius: 6px;
+            padding: 10px 16px;
+            margin-bottom: 12px;
         ">
-            <h4 style="margin: 0 0 6px 0; color: #FAFAFA; display: flex; align-items: center; gap: 8px;">
+            <h4 style="margin: 0 0 4px 0; color: #FAFAFA; font-size: 0.95em; display: flex; align-items: center; gap: 6px;">
                 💡 <span>Executive Takeaway (Big Idea)</span>
             </h4>
-            <p style="margin: 0; color: #DDDDDD; font-size: 0.95em; line-height: 1.6;">
-                <strong>Cluster 2 (Absolute Sultans)</strong> dan <strong>Cluster 1 (Traditional Affluents)</strong> menguasai <strong>>80% total revenue</strong> perusahaan meskipun populasinya di bawah 50%. Strategi pemasaran harus beralih dari promosi massal diskon ke program retensi VIP dan optimasi toko fisik untuk mengamankan profit engine utama.
+            <p style="margin: 0; color: #DDDDDD; font-size: 0.88em; line-height: 1.5;">
+                <strong>Cluster 2 (Absolute Sultans)</strong> & <strong>Cluster 1 (Traditional Affluents)</strong> menguasai <strong>>80% revenue</strong> meski populasinya &lt;50%. Alihkan anggaran promosi diskon massal ke program retensi VIP dan optimasi toko fisik untuk mengamankan profit engine utama.
             </p>
         </div>
         """,
@@ -46,7 +46,7 @@ def render(df: pd.DataFrame) -> None:
     )
 
     # --- Row 1: Macro KPIs ---
-    st.markdown("### 📈 Key Performance Indicators")
+    st.markdown("<h4 style='margin:0 0 6px 0; font-size:1.05em; color:#FAFAFA;'>📈 Key Performance Indicators</h4>", unsafe_allow_html=True)
     kpi_cols = st.columns(4)
 
     total_customers = len(df)
@@ -83,10 +83,10 @@ def render(df: pd.DataFrame) -> None:
             help="Total pengeluaran rata-rata seluruh pelanggan",
         )
 
-    st.divider()
+    st.markdown("<div style='margin: 8px 0 10px 0; border-top: 1px solid rgba(255,255,255,0.08);'></div>", unsafe_allow_html=True)
 
     # --- Row 2: Customer Distribution and Revenue Contribution ---
-    st.markdown("### 🎯 Ringkasan Segmen & Kontribusi Bisnis")
+    st.markdown("<h4 style='margin:0 0 4px 0; font-size:1.05em; color:#FAFAFA;'>🎯 Ringkasan Segmen & Kontribusi Bisnis</h4>", unsafe_allow_html=True)
     dist_cols = st.columns(2)
 
     with dist_cols[0]:
@@ -95,10 +95,10 @@ def render(df: pd.DataFrame) -> None:
     with dist_cols[1]:
         st.plotly_chart(create_revenue_bar(df), use_container_width=True)
 
-    st.divider()
+    st.markdown("<div style='margin: 8px 0 10px 0; border-top: 1px solid rgba(255,255,255,0.08);'></div>", unsafe_allow_html=True)
 
     # --- Row 3: Segment Business Insights ---
-    st.markdown("### 📊 Segment Business Insights")
+    st.markdown("<h4 style='margin:0 0 4px 0; font-size:1.05em; color:#FAFAFA;'>📊 Segment Business Insights</h4>", unsafe_allow_html=True)
     insight_cols = st.columns(2)
 
     with insight_cols[0]:
