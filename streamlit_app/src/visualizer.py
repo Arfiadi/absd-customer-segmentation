@@ -333,8 +333,8 @@ def create_value_engagement_scatter(df: pd.DataFrame) -> go.Figure:
                 ),
                 hovertemplate=(
                     f"<b>{persona['emoji']} C{c_id}: {persona['name']}</b><br>"
-                    f"Rata-rata Transaksi: %{x:.1f}x<br>"
-                    f"Rata-rata Pengeluaran: $%{y:,.0f}<br>"
+                    f"Rata-rata Transaksi: %{{x:.1f}}x<br>"
+                    f"Rata-rata Pengeluaran: $%{{y:,.0f}}<br>"
                     f"Jumlah Pelanggan: {n_cust:,}<extra></extra>"
                 )
             )
