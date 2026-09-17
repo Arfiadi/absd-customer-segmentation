@@ -353,14 +353,14 @@ def create_value_engagement_scatter(df: pd.DataFrame) -> go.Figure:
         title="Value vs. Engagement (Spending vs. Purchases)",
         showlegend=False,
         xaxis=dict(
-            title="Rata-rata Total Transaksi (Engagement)",
+            title="Total Transaksi (Engagement)",
             gridcolor="rgba(255,255,255,0.08)",
             range=[-1, max_x + 6],
             zeroline=True,
             zerolinecolor="rgba(255,255,255,0.15)",
         ),
         yaxis=dict(
-            title="Rata-rata Total Pengeluaran ($) (Value)",
+            title="Total Pengeluaran ($)<br>(Value)",
             gridcolor="rgba(255,255,255,0.08)",
             range=[0, max_y * 1.3],
             zeroline=True,
