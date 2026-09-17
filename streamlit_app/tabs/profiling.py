@@ -111,7 +111,7 @@ def render(df: pd.DataFrame) -> None:
     st.markdown("### 🗺️ Perbandingan Makro Profil Cluster")
     st.caption(
         "Matriks Heatmap berikut menampilkan rata-rata riil setiap fitur per cluster dengan saturasi warna "
-        "relatif. Ini memungkinkan pembacaan cepat (SWD Bab 2) untuk melihat keunggulan dan karakteristik khas tiap persona."
+        "relatif. Ini memungkinkan pembacaan cepat untuk melihat keunggulan dan karakteristik khas tiap persona."
     )
     st.plotly_chart(create_cluster_heatmap(df), use_container_width=True)
 
