@@ -213,8 +213,8 @@ def create_cluster_heatmap(df: pd.DataFrame) -> go.Figure:
         title=dict(text=""), # Hapus judul internal agar tidak tumpang tindih
         xaxis=dict(title=dict(text="Cluster", font=dict(size=10)), side="bottom", tickfont=dict(size=9)),
         yaxis=dict(title="", gridcolor="rgba(0,0,0,0)", tickfont=dict(size=9)),
-        height=500,
-        margin=dict(l=120, r=20, t=50, b=100),
+        height=450,
+        margin=dict(l=120, r=20, t=10, b=80),
         annotations=annotations
     )
 
@@ -529,8 +529,8 @@ def create_behavioral_bar(df: pd.DataFrame, cluster_id: int) -> go.Figure:
             title="",
             gridcolor="rgba(0,0,0,0)",
         ),
-        height=420,
-        margin=dict(l=40, r=40, t=80, b=50),
+        height=310,
+        margin=dict(l=40, r=40, t=50, b=40),
         legend=dict(
             orientation="h",
             yanchor="bottom",
@@ -606,7 +606,8 @@ def create_spending_breakdown(df: pd.DataFrame, cluster_id: int) -> go.Figure:
             gridcolor="rgba(255,255,255,0.1)",
             range=[0, max_val * 1.15] if max_val > 0 else None,
         ),
-        height=420,
+        height=310,
+        margin=dict(l=40, r=30, t=50, b=40),
     )
     return fig
 
@@ -651,7 +652,8 @@ def create_age_distribution(df: pd.DataFrame, cluster_id: int) -> go.Figure:
         barmode="overlay",
         xaxis=dict(title="Usia (Tahun)"),
         yaxis=dict(title="Jumlah Pelanggan", gridcolor="rgba(255,255,255,0.1)"),
-        height=380,
+        height=310,
+        margin=dict(l=40, r=30, t=50, b=40),
     )
     return fig
 
@@ -683,7 +685,8 @@ def create_income_boxplot(df: pd.DataFrame) -> go.Figure:
         fig,
         title="Distribusi Pendapatan per Cluster",
         yaxis=dict(title="Pendapatan ($)", gridcolor="rgba(255,255,255,0.1)"),
-        height=420,
+        height=310,
+        margin=dict(l=40, r=30, t=50, b=40),
     )
     return fig
 
@@ -733,7 +736,8 @@ def create_education_bar(df: pd.DataFrame, cluster_id: int) -> go.Figure:
             gridcolor="rgba(255,255,255,0.1)",
             range=[0, max_count * 1.15] if max_count > 0 else None,
         ),
-        height=380,
+        height=310,
+        margin=dict(l=40, r=30, t=50, b=40),
     )
     return fig
 
