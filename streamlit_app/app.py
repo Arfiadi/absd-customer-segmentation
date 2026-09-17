@@ -86,7 +86,7 @@ with st.sidebar:
             - **Algorithm:** K-Means Clustering
             - **Number of Clusters:** 4 (Champion Model B)
             - **Feature Scaling:** `RobustScaler` (28 features)
-            - **Dimensionality Reduction:** `PCA` (21 components transformed to 2D/3D visualization)
+            - **Dimensionality Reduction:** `PCA` (21 fitur direduksi untuk optimasi clustering)
             
             ---
             *Dashboard ini menggunakan data historis pelanggan yang dikelompokkan menjadi 4 segmen berdasarkan perilaku belanja dan demografis.*

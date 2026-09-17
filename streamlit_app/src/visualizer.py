@@ -99,87 +99,6 @@ def create_cluster_bar(df: pd.DataFrame) -> go.Figure:
     return fig
 
 
-def create_snake_plot(df: pd.DataFrame) -> go.Figure:
-    """
-    Membuat Snake Plot (Line Chart) perbandingan mean fitur kontinu antar cluster.
-
-    Args:
-        df: DataFrame pelanggan.
-
-    Returns:
-        Figure Plotly line chart (Snake Plot).
-    """
-    # Kolom kontinu kunci (18 fitur numerik penting dari FEATURES_B)
-    continuous_features = [
-        # Demographics
-        "Age", "Income", "Customer_Tenure", "Kidhome", "Teenhome",
-        # Spending
-        "MntWines", "MntFruits", "MntMeatProducts", "MntFishProducts", "MntSweetProducts", "MntGoldProds",
-        # Channels
-        "NumWebPurchases", "NumCatalogPurchases", "NumStorePurchases",
-        # Engagement/Behavior
-        "NumWebVisitsMonth", "Recency", "Total_Promos", "NumDealsPurchases"
-    ]
-    available_features = [f for f in continuous_features if f in df.columns]
-
-    if not available_features:
-        return go.Figure()
-
-    # Hitung rata-rata per cluster
-    cluster_means = df.groupby("Cluster")[available_features].mean()
-
-    # Normalisasi Min-Max (0-1) agar fitur dalam skala yang sama (Y-axis)
-    min_vals = cluster_means.min()
-    max_vals = cluster_means.max()
-    range_vals = max_vals - min_vals
-    range_vals = range_vals.replace(0, 1) # Hindari division by zero
-
-    normalized_means = (cluster_means - min_vals) / range_vals
-
-    # Reset index dan unpivot data untuk Plotly Express
-    normalized_means = normalized_means.reset_index()
-    melted_df = normalized_means.melt(id_vars="Cluster", var_name="Feature", value_name="Normalized Value")
-
-    # Mapping Persona untuk warna dan legend
-    melted_df["Persona"] = melted_df["Cluster"].apply(lambda x: f"C{x}: {CLUSTER_PERSONAS[x]['name']}")
-
-    fig = px.line(
-        melted_df,
-        x="Feature",
-        y="Normalized Value",
-        color="Persona",
-        color_discrete_map={f"C{i}: {CLUSTER_PERSONAS[i]['name']}": CLUSTER_PERSONAS[i]["color"] for i in CLUSTER_PERSONAS},
-        markers=True,
-    )
-    
-    fig.update_traces(
-        hovertemplate="<b>%{x}</b><br>Skor Relatif: %{y:.2f}<extra></extra>",
-        line=dict(width=1.5),
-        marker=dict(size=5)
-    )
-
-    _apply_defaults(
-        fig,
-        title=dict(text=""), # Hapus judul internal agar tidak tumpang tindih
-        xaxis=dict(title="", tickangle=-45, tickfont=dict(size=9), gridcolor="rgba(255,255,255,0.05)"),
-        yaxis=dict(title=dict(text="Skor Normalisasi (0-1)", font=dict(size=10)), tickfont=dict(size=9), gridcolor="rgba(255,255,255,0.1)", range=[-0.05, 1.05]),
-        legend=dict(
-            orientation="h",
-            yanchor="bottom",
-            y=1.02,
-            xanchor="center",
-            x=0.5,
-            font=dict(size=8),
-            bgcolor="rgba(0,0,0,0)",
-            borderwidth=0,
-        ),
-        height=500,
-        margin=dict(l=40, r=20, t=50, b=100),
-    )
-    
-    return fig
-
-
 def create_cluster_heatmap(df: pd.DataFrame) -> go.Figure:
     """
     Membuat Heatmap Rata-rata Fitur per Cluster dengan Row Normalization.
@@ -302,101 +221,14 @@ def create_cluster_heatmap(df: pd.DataFrame) -> go.Figure:
     return fig
 
 
-def create_pca_scatter_2d(df: pd.DataFrame, pc1: np.ndarray, pc2: np.ndarray) -> go.Figure:
+
+
+
+def create_revenue_bar(df: pd.DataFrame) -> go.Figure:
     """
-    Membuat scatter plot PCA 2D interaktif.
-
-    Args:
-        df: DataFrame dengan kolom 'Cluster'.
-        pc1: Array nilai Principal Component 1.
-        pc2: Array nilai Principal Component 2.
-
-    Returns:
-        Figure Plotly scatter 2D.
-    """
-    plot_df = pd.DataFrame({"PC1": pc1, "PC2": pc2, "Cluster": df["Cluster"].values})
-
-    fig = go.Figure()
-    for cluster_id in sorted(plot_df["Cluster"].unique()):
-        mask = plot_df["Cluster"] == cluster_id
-        persona = CLUSTER_PERSONAS[cluster_id]
-        fig.add_trace(
-            go.Scatter(
-                x=plot_df.loc[mask, "PC1"],
-                y=plot_df.loc[mask, "PC2"],
-                mode="markers",
-                name=f"{persona['emoji']} C{cluster_id}: {persona['name']}",
-                marker=dict(
-                    color=persona["color"],
-                    size=6,
-                    opacity=0.7,
-                    line=dict(width=0.5, color="rgba(255,255,255,0.3)"),
-                ),
-                hovertemplate=(
-                    f"<b>{persona['name']}</b><br>"
-                    "PC1: %{x:.2f}<br>PC2: %{y:.2f}<extra></extra>"
-                ),
-            )
-        )
-
-    _apply_defaults(
-        fig,
-        title="PCA 2D — Separasi Cluster",
-        xaxis=dict(title="Principal Component 1", gridcolor="rgba(255,255,255,0.08)"),
-        yaxis=dict(title="Principal Component 2", gridcolor="rgba(255,255,255,0.08)"),
-        height=500,
-    )
-    return fig
-
-
-def create_pca_scatter_3d(
-    df: pd.DataFrame, pc1: np.ndarray, pc2: np.ndarray, pc3: np.ndarray
-) -> go.Figure:
-    """
-    Membuat scatter plot PCA 3D interaktif.
-
-    Args:
-        df: DataFrame dengan kolom 'Cluster'.
-        pc1, pc2, pc3: Array nilai komponen PCA.
-
-    Returns:
-        Figure Plotly scatter 3D.
-    """
-    plot_df = pd.DataFrame({
-        "PC1": pc1, "PC2": pc2, "PC3": pc3, "Cluster": df["Cluster"].values,
-    })
-
-    fig = go.Figure()
-    for cluster_id in sorted(plot_df["Cluster"].unique()):
-        mask = plot_df["Cluster"] == cluster_id
-        persona = CLUSTER_PERSONAS[cluster_id]
-        fig.add_trace(
-            go.Scatter3d(
-                x=plot_df.loc[mask, "PC1"],
-                y=plot_df.loc[mask, "PC2"],
-                z=plot_df.loc[mask, "PC3"],
-                mode="markers",
-                name=f"{persona['emoji']} C{cluster_id}",
-                marker=dict(color=persona["color"], size=3, opacity=0.7),
-            )
-        )
-
-    fig.update_layout(
-        scene=dict(
-            xaxis=dict(title="PC1", backgroundcolor="rgba(0,0,0,0)"),
-            yaxis=dict(title="PC2", backgroundcolor="rgba(0,0,0,0)"),
-            zaxis=dict(title="PC3", backgroundcolor="rgba(0,0,0,0)"),
-        ),
-        **_LAYOUT_DEFAULTS,
-        title="PCA 3D — Separasi Cluster",
-        height=550,
-    )
-    return fig
-
-
-def create_revenue_treemap(df: pd.DataFrame) -> go.Figure:
-    """
-    Membuat Treemap kontribusi total spending (Revenue) per cluster.
+    Membuat Horizontal Bar Chart kontribusi total spending (Revenue) per cluster.
+    Mematuhi prinsip SWD Bab 2: Zero baseline, perbandingan panjang batang yang presisi,
+    dan diurutkan secara teratur.
     """
     if "Cluster" not in df.columns or "Total_Spent" not in df.columns:
         return go.Figure()
@@ -406,50 +238,66 @@ def create_revenue_treemap(df: pd.DataFrame) -> go.Figure:
     if total_revenue == 0:
         total_revenue = 1
 
-    labels = []
-    values = []
-    colors = []
-    parents = []
-    ids = []
+    revenue_by_cluster["Percentage"] = (revenue_by_cluster["Total_Spent"] / total_revenue * 100).round(1)
+    # Urutkan ascending agar saat ditampilkan horizontal, nilai terbesar berada di paling atas
+    revenue_by_cluster = revenue_by_cluster.sort_values(by="Total_Spent", ascending=True)
 
-    for _, row in revenue_by_cluster.iterrows():
-        c_id = int(row["Cluster"])
-        persona = CLUSTER_PERSONAS.get(c_id, {"name": f"Cluster {c_id}", "color": "#888888"})
-        pct = (row["Total_Spent"] / total_revenue * 100)
-        label = f"<b>C{c_id}: {persona['name']}</b><br>Spent: ${row['Total_Spent']:,}<br>Contrib: {pct:.1f}%"
-        labels.append(label)
-        values.append(row["Total_Spent"])
-        colors.append(persona["color"])
-        parents.append("")
-        ids.append(f"C{c_id}")
+    y_labels = [
+        f"<b>C{int(row['Cluster'])}: {CLUSTER_PERSONAS.get(int(row['Cluster']), {}).get('name', '')}</b>"
+        for _, row in revenue_by_cluster.iterrows()
+    ]
+    x_values = revenue_by_cluster["Total_Spent"].values
+    colors = [CLUSTER_PERSONAS.get(int(row["Cluster"]), {}).get("color", "#888888") for _, row in revenue_by_cluster.iterrows()]
+    text_labels = [f"${val:,.0f} ({pct:.1f}%)" for val, pct in zip(x_values, revenue_by_cluster["Percentage"])]
 
     fig = go.Figure(
         data=[
-            go.Treemap(
-                labels=labels,
-                values=values,
-                parents=parents,
-                ids=ids,
-                marker=dict(colors=colors),
-                textinfo="label",
-                hovertemplate="<b>%{label}</b><extra></extra>"
+            go.Bar(
+                y=y_labels,
+                x=x_values,
+                orientation="h",
+                marker=dict(
+                    color=colors,
+                    line=dict(color="rgba(255,255,255,0.2)", width=1),
+                ),
+                text=text_labels,
+                textposition="outside",
+                textfont=dict(size=13, color="#FAFAFA"),
+                hovertemplate="<b>%{y}</b><br>Total Belanja: $%{x:,.0f}<extra></extra>",
             )
         ]
     )
 
+    max_spent = max(x_values) if len(x_values) > 0 else 0
     _apply_defaults(
         fig,
-        title="Kontribusi Revenue (Total Spent) per Cluster",
+        title="Kontribusi Revenue per Cluster (Horizontal Bar)",
+        xaxis=dict(
+            title="Total Pengeluaran ($)",
+            gridcolor="rgba(255,255,255,0.08)",
+            range=[0, max_spent * 1.3],
+            zeroline=True,
+            zerolinecolor="rgba(255,255,255,0.15)",
+        ),
+        yaxis=dict(
+            title="",
+            gridcolor="rgba(0,0,0,0)",
+        ),
         height=420,
-        margin=dict(l=20, r=20, t=60, b=20),
+        margin=dict(l=40, r=60, t=80, b=50),
     )
     return fig
 
 
-def create_value_engagement_bubble(df: pd.DataFrame) -> go.Figure:
+# Alias untuk backward compatibility jika diperlukan
+create_revenue_treemap = create_revenue_bar
+
+
+def create_value_engagement_scatter(df: pd.DataFrame) -> go.Figure:
     """
-    Membuat Bubble Chart perbandingan Value (Average Spent) vs Engagement (Average Purchases).
-    Ukuran bubble mewakili jumlah pelanggan di cluster tersebut.
+    Membuat Scatter Plot 2D perbandingan Value (Average Spent) vs Engagement (Average Purchases).
+    Mematuhi prinsip SWD Bab 2: Ukuran marker seragam untuk menghindari distorsi luasan,
+    dengan label teks langsung pada tiap titik data.
     """
     required_cols = ["Cluster", "Total_Spent", "Total_Purchases"]
     if not all(col in df.columns for col in required_cols):
@@ -462,18 +310,11 @@ def create_value_engagement_bubble(df: pd.DataFrame) -> go.Figure:
     ).reset_index()
 
     fig = go.Figure()
-    
-    min_count = cluster_stats["Customer_Count"].min()
-    max_count = cluster_stats["Customer_Count"].max()
 
     for _, row in cluster_stats.iterrows():
         c_id = int(row["Cluster"])
         persona = CLUSTER_PERSONAS.get(c_id, {"name": f"Cluster {c_id}", "color": "#888888", "emoji": "👤"})
-        
-        if max_count == min_count:
-            bubble_size = 40
-        else:
-            bubble_size = 25 + (row["Customer_Count"] - min_count) / (max_count - min_count) * 45
+        n_cust = int(row["Customer_Count"])
 
         fig.add_trace(
             go.Scatter(
@@ -481,23 +322,26 @@ def create_value_engagement_bubble(df: pd.DataFrame) -> go.Figure:
                 y=[row["Avg_Spent"]],
                 mode="markers+text",
                 name=f"C{c_id}: {persona['name']}",
-                text=[f"<b>C{c_id}</b>"],
-                textposition="middle center",
+                text=[f" <b>C{c_id}: {persona['name']}</b> ({n_cust:,} users)"],
+                textposition="top center",
                 textfont=dict(color="#FAFAFA", size=11, family="Inter, sans-serif"),
                 marker=dict(
                     color=persona["color"],
-                    size=bubble_size,
-                    opacity=0.85,
-                    line=dict(color="#FAFAFA", width=1.5),
+                    size=16,
+                    opacity=0.9,
+                    line=dict(color="#FAFAFA", width=2),
                 ),
                 hovertemplate=(
                     f"<b>{persona['emoji']} C{c_id}: {persona['name']}</b><br>"
-                    f"Rata-rata Transaksi: %{{x:.1f}}x<br>"
-                    f"Rata-rata Pengeluaran: $%{{y:,.0f}}<br>"
-                    f"Jumlah Pelanggan: {int(row['Customer_Count'])}<extra></extra>"
+                    f"Rata-rata Transaksi: %{x:.1f}x<br>"
+                    f"Rata-rata Pengeluaran: $%{y:,.0f}<br>"
+                    f"Jumlah Pelanggan: {n_cust:,}<extra></extra>"
                 )
             )
         )
+
+    max_x = cluster_stats["Avg_Purchases"].max()
+    max_y = cluster_stats["Avg_Spent"].max()
 
     _apply_defaults(
         fig,
@@ -505,17 +349,25 @@ def create_value_engagement_bubble(df: pd.DataFrame) -> go.Figure:
         xaxis=dict(
             title="Rata-rata Total Transaksi (Engagement)",
             gridcolor="rgba(255,255,255,0.08)",
-            zeroline=False,
+            range=[0, max_x * 1.3],
+            zeroline=True,
+            zerolinecolor="rgba(255,255,255,0.15)",
         ),
         yaxis=dict(
             title="Rata-rata Total Pengeluaran ($) (Value)",
             gridcolor="rgba(255,255,255,0.08)",
-            zeroline=False,
+            range=[0, max_y * 1.25],
+            zeroline=True,
+            zerolinecolor="rgba(255,255,255,0.15)",
         ),
         height=420,
         margin=dict(l=60, r=40, t=80, b=60),
     )
     return fig
+
+
+# Alias untuk backward compatibility jika diperlukan
+create_value_engagement_bubble = create_value_engagement_scatter
 
 
 def create_product_composition_bar(df: pd.DataFrame) -> go.Figure:
@@ -591,82 +443,104 @@ def create_product_composition_bar(df: pd.DataFrame) -> go.Figure:
 # ---------------------------------------------------------------------------
 # Profiling Charts
 # ---------------------------------------------------------------------------
-def create_radar_chart(
-    df: pd.DataFrame,
-    cluster_id: int,
-    features: Optional[List[str]] = None,
-) -> go.Figure:
+def create_behavioral_bar(df: pd.DataFrame, cluster_id: int) -> go.Figure:
     """
-    Membuat Radar Chart perbandingan profil cluster vs global mean.
+    Membuat grouped horizontal bar chart untuk membandingkan rata-rata metrik
+    perilaku dan kanal pembelian cluster terpilih vs rata-rata global.
+
+    Mematuhi prinsip SWD Bab 2: Menggantikan Radar Chart dengan Bar Chart
+    yang memiliki zero baseline dan label nilai yang jelas.
 
     Args:
         df: DataFrame dengan kolom fitur dan 'Cluster'.
         cluster_id: ID cluster yang akan dianalisis.
-        features: Daftar fitur untuk radar (default: fitur behavioral).
 
     Returns:
-        Figure Plotly radar chart.
+        Figure Plotly grouped horizontal bar chart.
     """
-    if features is None:
-        features = SPENDING_COLS + PURCHASE_CHANNEL_COLS + ["NumWebVisitsMonth", "Recency"]
+    behavioral_items = [
+        ("NumStorePurchases", "Toko Fisik"),
+        ("NumWebPurchases", "Website"),
+        ("NumCatalogPurchases", "Katalog"),
+        ("NumDealsPurchases", "Diskon/Deals"),
+        ("NumWebVisitsMonth", "Web Visits / Bln"),
+        ("Total_Promos", "Respon Promo"),
+    ]
 
-    available = [f for f in features if f in df.columns]
-    if not available:
+    cols = [item[0] for item in behavioral_items if item[0] in df.columns]
+    labels = [item[1] for item in behavioral_items if item[0] in df.columns]
+
+    if not cols:
         return go.Figure()
 
-    # Normalisasi min-max agar semua fitur sebanding di radar
-    global_mean = df[available].mean()
-    cluster_mean = df[df["Cluster"] == cluster_id][available].mean()
-
-    # Normalisasi ke 0-1 berdasarkan range data
-    min_vals = df[available].min()
-    max_vals = df[available].max()
-    range_vals = max_vals - min_vals
-    range_vals = range_vals.replace(0, 1)  # Hindari division by zero
-
-    global_norm = ((global_mean - min_vals) / range_vals).values
-    cluster_norm = ((cluster_mean - min_vals) / range_vals).values
+    cluster_data = df[df["Cluster"] == cluster_id]
+    cluster_means = [cluster_data[c].mean() for c in cols]
+    global_means = [df[c].mean() for c in cols]
 
     persona = CLUSTER_PERSONAS[cluster_id]
+    max_val = max(max(cluster_means), max(global_means)) if cluster_means else 0
 
     fig = go.Figure()
+
+    # Global Mean Bar
     fig.add_trace(
-        go.Scatterpolar(
-            r=np.append(global_norm, global_norm[0]),
-            theta=available + [available[0]],
-            fill="toself",
+        go.Bar(
+            y=labels,
+            x=global_means,
             name="Rata-rata Global",
-            line=dict(color="rgba(255,255,255,0.5)", dash="dot"),
-            fillcolor="rgba(255,255,255,0.05)",
-        )
-    )
-    fig.add_trace(
-        go.Scatterpolar(
-            r=np.append(cluster_norm, cluster_norm[0]),
-            theta=available + [available[0]],
-            fill="toself",
-            name=f"C{cluster_id}: {persona['name']}",
-            line=dict(color=persona["color"], width=2),
-            fillcolor=f"rgba({_hex_to_rgb(persona['color'])},0.15)",
+            orientation="h",
+            marker_color="rgba(255,255,255,0.25)",
+            text=[f"{v:.1f}" for v in global_means],
+            textposition="outside",
+            textfont=dict(size=11, color="#AAAAAA"),
         )
     )
 
-    fig.update_layout(
-        polar=dict(
-            bgcolor="rgba(0,0,0,0)",
-            radialaxis=dict(
-                visible=True,
-                range=[0, 1],
-                gridcolor="rgba(255,255,255,0.1)",
-                tickfont=dict(size=9),
-            ),
-            angularaxis=dict(gridcolor="rgba(255,255,255,0.1)"),
+    # Cluster Mean Bar
+    fig.add_trace(
+        go.Bar(
+            y=labels,
+            x=cluster_means,
+            name=f"C{cluster_id}: {persona['name']}",
+            orientation="h",
+            marker_color=persona["color"],
+            text=[f"{v:.1f}" for v in cluster_means],
+            textposition="outside",
+            textfont=dict(size=12, color="#FAFAFA"),
+        )
+    )
+
+    _apply_defaults(
+        fig,
+        title=f"Kanal & Perilaku — {persona['emoji']} {persona['name']}",
+        barmode="group",
+        xaxis=dict(
+            title="Rata-rata Frekuensi / Skor",
+            gridcolor="rgba(255,255,255,0.08)",
+            range=[0, max_val * 1.35] if max_val > 0 else None,
         ),
-        **_LAYOUT_DEFAULTS,
-        title=f"Profil Behavioral — {persona['emoji']} {persona['name']}",
-        height=480,
+        yaxis=dict(
+            title="",
+            gridcolor="rgba(0,0,0,0)",
+        ),
+        height=420,
+        margin=dict(l=40, r=40, t=80, b=50),
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="center",
+            x=0.5,
+            font=dict(size=10),
+            bgcolor="rgba(0,0,0,0)",
+            borderwidth=0,
+        ),
     )
     return fig
+
+
+# Alias untuk backward compatibility
+create_radar_chart = create_behavioral_bar
 
 
 def create_spending_breakdown(df: pd.DataFrame, cluster_id: int) -> go.Figure:

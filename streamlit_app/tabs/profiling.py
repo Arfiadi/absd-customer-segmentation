@@ -3,8 +3,8 @@ profiling.py — Tab 2: Cluster Persona Profiling.
 
 Menyediakan micro-analysis interaktif per cluster dengan:
 - Deskripsi persona naratif
-- Radar chart behavioral
-- Breakdown pengeluaran
+- Heatmap matriks komparasi fitur riil
+- Bar chart perbandingan behavioral & spending vs global mean
 - Distribusi demografis
 """
 
@@ -16,9 +16,8 @@ from src.visualizer import (
     create_age_distribution,
     create_education_bar,
     create_income_boxplot,
-    create_radar_chart,
+    create_behavioral_bar,
     create_spending_breakdown,
-    create_snake_plot,
     create_cluster_heatmap,
 )
 
@@ -110,14 +109,11 @@ def render(df: pd.DataFrame) -> None:
         df: DataFrame pelanggan lengkap dengan kolom 'Cluster'.
     """
     st.markdown("### 🗺️ Perbandingan Makro Profil Cluster")
-    
-    col1, col2 = st.columns([7.5, 4.5])
-    with col1:
-        st.markdown("<h4 style='margin:0 0 10px 0; font-size:1.1em; color:#FAFAFA; font-weight:600;'>Snake Plot — Perbandingan Tren Relatif</h4>", unsafe_allow_html=True)
-        st.plotly_chart(create_snake_plot(df), use_container_width=True)
-    with col2:
-        st.markdown("<h4 style='margin:0 0 10px 0; font-size:1.1em; color:#FAFAFA; font-weight:600;'>Heatmap Rata-rata Nilai Riil</h4>", unsafe_allow_html=True)
-        st.plotly_chart(create_cluster_heatmap(df), use_container_width=True)
+    st.caption(
+        "Matriks Heatmap berikut menampilkan rata-rata riil setiap fitur per cluster dengan saturasi warna "
+        "relatif. Ini memungkinkan pembacaan cepat (SWD Bab 2) untuk melihat keunggulan dan karakteristik khas tiap persona."
+    )
+    st.plotly_chart(create_cluster_heatmap(df), use_container_width=True)
 
     st.divider()
 
@@ -146,13 +142,13 @@ def render(df: pd.DataFrame) -> None:
 
     st.divider()
 
-    # --- Row 1: Radar Chart + Spending Breakdown ---
-    st.markdown("### 📊 Analisis Behavioral")
+    # --- Row 1: Behavioral Bar Chart + Spending Breakdown ---
+    st.markdown("### 📊 Analisis Behavioral & Pengeluaran")
     chart_cols = st.columns(2)
 
     with chart_cols[0]:
         st.plotly_chart(
-            create_radar_chart(df, selected_id),
+            create_behavioral_bar(df, selected_id),
             use_container_width=True,
         )
 
