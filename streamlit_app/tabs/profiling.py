@@ -1,59 +1,43 @@
 """
-profiling.py — Tab 2: Cluster Persona Profiling.
+profiling.py — Tab 2: Profil & Perilaku Segmen (TENGAH CERITA — EKSPLORASI).
 
-Menyediakan micro-analysis interaktif per cluster dengan:
-- Deskripsi persona naratif
-- Heatmap matriks komparasi fitur riil
-- Bar chart perbandingan behavioral & spending vs global mean
-- Distribusi demografis
+Membedah karakteristik tiap segmen melalui heatmap makro berlabel manusiawi,
+kartu persona, perbandingan metrik perilaku & produk, serta sebaran demografis
+yang bebas dari distorsi outlier ekstrem.
 """
 
 import pandas as pd
 import streamlit as st
 
-from config.settings import CLUSTER_PERSONAS, SPENDING_COLS
+from config.settings import CLUSTER_PERSONAS, get_cluster_color
 from src.visualizer import (
     create_age_distribution,
+    create_behavioral_bar,
+    create_cluster_heatmap,
     create_education_bar,
     create_income_boxplot,
-    create_behavioral_bar,
     create_spending_breakdown,
-    create_cluster_heatmap,
 )
 
 
-def _render_persona_card(cluster_id: int, df: pd.DataFrame) -> None:
-    """
-    Merender kartu informasi persona cluster.
-
-    Menampilkan nama persona, deskripsi naratif, dan statistik
-    ringkasan dalam format card yang informatif.
-
-    Args:
-        cluster_id: ID cluster (0-3).
-        df: DataFrame pelanggan untuk menghitung statistik.
-    """
+def _render_persona_card(cluster_id: int, df: pd.DataFrame, theme_mode: str) -> None:
+    """Merender kartu informasi persona klaster terpilih."""
     persona = CLUSTER_PERSONAS[cluster_id]
+    c_color = get_cluster_color(cluster_id, theme_mode)
     cluster_data = df[df["Cluster"] == cluster_id]
     n_customers = len(cluster_data)
-    pct = (n_customers / len(df)) * 100
+    pct = (n_customers / len(df)) * 100 if len(df) > 0 else 0.0
 
     st.markdown(
         f"""
-        <div style="
-            background: linear-gradient(135deg, {persona['color']}22, {persona['color']}08);
-            border-left: 4px solid {persona['color']};
-            border-radius: 8px;
-            padding: 20px 24px;
-            margin-bottom: 16px;
-        ">
-            <h3 style="margin:0; color:{persona['color']};">
+        <div class="callout-box" style="border-left-color: {c_color};">
+            <h3 style="margin:0 0 4px 0; color:{c_color};">
                 {persona['emoji']} Cluster {cluster_id}: {persona['name']}
             </h3>
-            <p style="margin:4px 0 0; color: #aaa; font-size: 0.9em;">
-                {persona['subtitle']} &middot; {n_customers:,} pelanggan ({pct:.1f}%)
+            <p style="margin:0 0 8px 0; font-size:0.9rem; opacity:0.85;">
+                {persona['subtitle']} &middot; <strong>{n_customers:,} pelanggan</strong> ({pct:.1f}% populasi)
             </p>
-            <p style="margin:12px 0 0; color: #ddd; line-height: 1.6;">
+            <p style="margin:0; line-height:1.6;">
                 {persona['description']}
             </p>
         </div>
@@ -63,13 +47,7 @@ def _render_persona_card(cluster_id: int, df: pd.DataFrame) -> None:
 
 
 def _render_key_stats(cluster_id: int, df: pd.DataFrame) -> None:
-    """
-    Merender statistik kunci cluster dalam bentuk metric cards.
-
-    Args:
-        cluster_id: ID cluster.
-        df: DataFrame pelanggan.
-    """
+    """Merender 4 metrik perbandingan segmen vs rata-rata seluruh populasi."""
     cluster_data = df[df["Cluster"] == cluster_id]
     global_mean = df.select_dtypes(include="number").mean()
     cluster_mean = cluster_data.select_dtypes(include="number").mean()
@@ -79,105 +57,71 @@ def _render_key_stats(cluster_id: int, df: pd.DataFrame) -> None:
         ("Rata-rata Pendapatan", "Income", "${:,.0f}"),
         ("Rata-rata Pengeluaran", "Total_Spent", "${:,.0f}"),
         ("Rata-rata Usia", "Age", "{:.0f} thn"),
-        ("Rata-rata Recency", "Recency", "{:.0f} hari"),
+        ("Jeda Belanja Terakhir", "Recency", "{:.1f} hari"),
     ]
 
     for col, (label, feature, fmt) in zip(stat_cols, stats):
         if feature in cluster_mean.index:
-            val = cluster_mean[feature]
-            glob = global_mean[feature]
+            val = float(cluster_mean[feature])
+            glob = float(global_mean[feature])
             delta = val - glob
-            delta_str = fmt.format(abs(delta))
-            if delta >= 0:
-                delta_str = f"+{delta_str}"
-            else:
-                delta_str = f"-{delta_str}"
-
+            sign = "+" if delta >= 0 else "-"
+            delta_str = f"{sign}{fmt.format(abs(delta))} vs global"
             with col:
-                st.metric(
-                    label=label,
-                    value=fmt.format(val),
-                    delta=f"{delta_str} vs global",
-                )
+                st.metric(label=label, value=fmt.format(val), delta=delta_str)
 
 
-def render(df: pd.DataFrame) -> None:
-    """
-    Merender konten Tab 2: Cluster Persona Profiling.
-
-    Args:
-        df: DataFrame pelanggan lengkap dengan kolom 'Cluster'.
-    """
-    st.markdown("### 🗺️ Perbandingan Makro Profil Cluster")
-    st.caption(
-        "Matriks Heatmap berikut menampilkan rata-rata riil setiap fitur per cluster dengan saturasi warna "
-        "relatif. Ini memungkinkan pembacaan cepat untuk melihat keunggulan dan karakteristik khas tiap persona."
+def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
+    """Merender konten Tab 2: Profil & Perilaku Segmen."""
+    st.markdown(
+        """
+        <div class="story-banner">
+            <h4>🔍 Tahap Tengah Cerita (Bagian 1) — Membedah DNA Tiap Segmen</h4>
+            <p>
+                Setelah melihat kesenjangan kontribusi pendapatan pada ringkasan awal, peta heatmap dan profil
+                interaktif di bawah ini menjelaskan <strong>mengapa</strong> perilaku belanja, saluran pilihan, dan
+                profil demografis setiap segmen berbeda.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
-    st.plotly_chart(create_cluster_heatmap(df), use_container_width=True)
 
-    st.divider()
+    st.plotly_chart(create_cluster_heatmap(df, theme_mode=theme_mode), use_container_width=True)
 
-    st.markdown("### 🔍 Pilih Cluster untuk Analisis Mendalam")
+    st.markdown("---")
+    st.markdown("### Pilih Segmen untuk Analisis Mendalam")
 
-    # Interactive selector
     cluster_options = {
         f"{CLUSTER_PERSONAS[i]['emoji']} Cluster {i}: {CLUSTER_PERSONAS[i]['name']}": i
         for i in sorted(df["Cluster"].unique())
     }
     selected_label = st.radio(
-        "Pilih Cluster",
+        "Pilih Segmen",
         options=list(cluster_options.keys()),
         horizontal=True,
         label_visibility="collapsed",
+        key="profiling_cluster_radio",
     )
     selected_id = cluster_options[selected_label]
 
-    st.divider()
-
-    # --- Persona Card ---
-    _render_persona_card(selected_id, df)
-
-    # --- Key Stats ---
+    _render_persona_card(selected_id, df, theme_mode=theme_mode)
     _render_key_stats(selected_id, df)
 
-    st.divider()
-
-    # --- Row 1: Behavioral Bar Chart + Spending Breakdown ---
-    st.markdown("### 📊 Analisis Behavioral & Pengeluaran")
+    st.markdown("---")
     chart_cols = st.columns(2)
-
     with chart_cols[0]:
-        st.plotly_chart(
-            create_behavioral_bar(df, selected_id),
-            use_container_width=True,
-        )
-
+        st.plotly_chart(create_behavioral_bar(df, selected_id, theme_mode=theme_mode), use_container_width=True)
     with chart_cols[1]:
-        st.plotly_chart(
-            create_spending_breakdown(df, selected_id),
-            use_container_width=True,
-        )
+        st.plotly_chart(create_spending_breakdown(df, selected_id, theme_mode=theme_mode), use_container_width=True)
 
-    st.divider()
-
-    # --- Row 2: Demographics ---
-    st.markdown("### 👥 Analisis Demografis")
     demo_cols = st.columns(2)
-
     with demo_cols[0]:
-        st.plotly_chart(
-            create_age_distribution(df, selected_id),
-            use_container_width=True,
-        )
-
+        st.plotly_chart(create_age_distribution(df, selected_id, theme_mode=theme_mode), use_container_width=True)
     with demo_cols[1]:
-        st.plotly_chart(
-            create_education_bar(df, selected_id),
-            use_container_width=True,
-        )
+        st.plotly_chart(create_education_bar(df, selected_id, theme_mode=theme_mode), use_container_width=True)
 
-    # --- Income Boxplot (full width) ---
     st.plotly_chart(
-        create_income_boxplot(df),
+        create_income_boxplot(df, selected_cluster=selected_id, theme_mode=theme_mode),
         use_container_width=True,
     )

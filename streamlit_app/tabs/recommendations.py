@@ -1,112 +1,102 @@
+"""
+recommendations.py — Tab 4: Rekomendasi Strategis (AKHIR CERITA — PETA AKSI).
+
+Menyajikan rencana aksi bisnis berbasis profil segmen dan temuan inferensia,
+termasuk mitigasi dormancy pada C1/C2 (implikasi Recency p = 0,956), pilar manajemen,
+dan matriks prioritas alokasi anggaran.
+"""
+
 import pandas as pd
 import streamlit as st
 
-from config.settings import CLUSTER_COLORS, CLUSTER_PERSONAS
+from config.settings import CLUSTER_PERSONAS, get_cluster_color, get_theme
 
 
 def _render_strategy_card(
     df: pd.DataFrame,
     cluster_id: int,
+    theme_mode: str,
     expanded: bool = False,
 ) -> None:
-    """
-    Merender kartu strategi lengkap untuk satu cluster.
-
-    Menampilkan Marketing Playbook, Retention Strategies, dan
-    Omnichannel Approaches dalam format terstruktur.
-
-    Args:
-        df: DataFrame pelanggan.
-        cluster_id: ID cluster (0-3).
-        expanded: Apakah expander terbuka secara default.
-    """
+    """Merender kartu strategi lengkap untuk satu cluster dalam Bahasa Indonesia konsisten."""
     persona = CLUSTER_PERSONAS[cluster_id]
+    c_color = get_cluster_color(cluster_id, theme_mode)
 
-    # Calculate metrics dynamically
-    cluster_count = len(df[df["Cluster"] == cluster_id])
-    total_count = len(df)
-    cluster_percentage = (cluster_count / total_count) * 100 if total_count > 0 else 0
+    cluster_count = int((df["Cluster"] == cluster_id).sum())
+    total_count = len(df) or 1
+    cluster_pct = (cluster_count / total_count) * 100
+    rev_cluster = float(df.loc[df["Cluster"] == cluster_id, "Total_Spent"].sum())
+    total_rev = float(df["Total_Spent"].sum()) or 1.0
+    rev_pct = (rev_cluster / total_rev) * 100
 
     expander_title = (
-        f"{persona['emoji']} **Cluster {cluster_id}: {persona['name']}** | "
-        f"{cluster_count:,} users | {cluster_percentage:.1f}% of Population"
+        f"{persona['emoji']} Cluster {cluster_id}: {persona['name']} | "
+        f"{cluster_count:,} pelanggan ({cluster_pct:.1f}% populasi) · {rev_pct:.1f}% revenue"
     )
 
-    with st.expander(
-        expander_title,
-        expanded=expanded,
-    ):
-        # Persona summary
+    with st.expander(expander_title, expanded=expanded):
         st.markdown(
             f"""
-            <div style="
-                background: linear-gradient(135deg, {persona['color']}15, transparent);
-                border-left: 3px solid {persona['color']};
-                padding: 12px 16px;
-                border-radius: 6px;
-                margin-bottom: 16px;
-                color: #ccc;
-                line-height: 1.6;
-            ">
+            <div class="callout-box" style="border-left-color: {c_color}; margin-top:4px;">
                 {persona['description']}
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-        # Three-column strategy layout
         strat_cols = st.columns(3)
-
-        # Column 1: Marketing Playbook
         with strat_cols[0]:
-            st.markdown(
-                f"<h4 style='color:{persona['color']};'>🎯 Marketing Playbook</h4>",
-                unsafe_allow_html=True,
-            )
+            st.markdown(f"<h4 style='color:{c_color};'>🎯 Strategi Pemasaran</h4>", unsafe_allow_html=True)
             for item in persona["marketing_playbook"]:
                 st.markdown(f"- {item}")
 
-        # Column 2: Retention Strategies
         with strat_cols[1]:
-            st.markdown(
-                f"<h4 style='color:{persona['color']};'>🔒 Retention Strategies</h4>",
-                unsafe_allow_html=True,
-            )
+            st.markdown(f"<h4 style='color:{c_color};'>🔒 Strategi Retensi</h4>", unsafe_allow_html=True)
             for item in persona["retention_strategies"]:
                 st.markdown(f"- {item}")
 
-        # Column 3: Omnichannel Approaches
         with strat_cols[2]:
-            st.markdown(
-                f"<h4 style='color:{persona['color']};'>📡 Omnichannel Approaches</h4>",
-                unsafe_allow_html=True,
-            )
+            st.markdown(f"<h4 style='color:{c_color};'>📡 Pendekatan Omnichannel</h4>", unsafe_allow_html=True)
             for item in persona["omnichannel"]:
                 st.markdown(f"- {item}")
 
 
-def _render_key_takeaways() -> None:
-    """Merender ringkasan Key Takeaways untuk manajemen."""
-    st.markdown("### 💡 Key Takeaways for Management")
+def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
+    """Merender konten Tab 4: Rekomendasi Strategis."""
+    theme = get_theme(theme_mode)
 
+    st.markdown(
+        """
+        <div class="story-banner">
+            <h4>🚀 Tahap Akhir Cerita — Peta Aksi Strategis Berbasis Bukti</h4>
+            <p>
+                Berbekal temuan kontribusi pendapatan (Tab 1), profil perilaku (Tab 2), dan validasi inferensia
+                bahwa <strong>jeda belanja (<em>Recency</em> ~49 hari) seragam di semua segmen</strong> (Tab 3),
+                fokus alokasi anggaran pemasaran disusun ke dalam tiga pilar prioritas di bawah ini.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # --- 3 Pilar Eksekutif (Kartu Responsif tanpa fixed height clipping) ---
+    st.markdown("### 💡 Tiga Pilar Keputusan Manajemen")
     takeaway_cols = st.columns(3)
+
+    c1_col = get_cluster_color(1, theme_mode)
+    c2_col = get_cluster_color(2, theme_mode)
+    c3_col = get_cluster_color(3, theme_mode)
+    c0_col = get_cluster_color(0, theme_mode)
 
     with takeaway_cols[0]:
         st.markdown(
             f"""
-            <div style="
-                background: linear-gradient(135deg, {CLUSTER_COLORS[2]}20, {CLUSTER_COLORS[1]}10);
-                border-radius: 10px;
-                padding: 20px;
-                border: 1px solid {CLUSTER_COLORS[2]}40;
-                height: 260px;
-            ">
-                <h4 style="color:{CLUSTER_COLORS[2]};">💰 Fokus Profit</h4>
-                <p style="color:#ccc; line-height:1.6;">
-                    Prioritaskan <strong>Cluster 2 (Absolute Sultans)</strong> dan
-                    <strong>Cluster 1 (Traditional Affluents)</strong> sebagai sumber
-                    pendapatan utama. Jaga kualitas layanan, pengalaman pelanggan,
-                    dan eksklusivitas produk.
+            <div class="strategy-card" style="border-top: 3px solid {c2_col};">
+                <h4 style="color:{c2_col};">💰 1. Lindungi Mesin Profit (C1 &amp; C2)</h4>
+                <p>
+                    <strong>C1 (41,0% revenue)</strong> dan <strong>C2 (27,2% revenue)</strong> menyumbang 68,3% total pendapatan.
+                    Fokus pada eksklusivitas, layanan toko fisik, serta <strong>pemicu re-engagement proaktif saat
+                    <em>Recency</em> melewati 45 hari</strong> tanpa menggerus margin lewat diskon umum.
                 </p>
             </div>
             """,
@@ -116,18 +106,12 @@ def _render_key_takeaways() -> None:
     with takeaway_cols[1]:
         st.markdown(
             f"""
-            <div style="
-                background: linear-gradient(135deg, {CLUSTER_COLORS[3]}20, {CLUSTER_COLORS[3]}05);
-                border-radius: 10px;
-                padding: 20px;
-                border: 1px solid {CLUSTER_COLORS[3]}40;
-                height: 260px;
-            ">
-                <h4 style="color:{CLUSTER_COLORS[3]};">📦 Fokus Volume</h4>
-                <p style="color:#ccc; line-height:1.6;">
-                    Gunakan <strong>Cluster 3 (Smart Veterans)</strong> untuk menjaga
-                    perputaran stok melalui strategi promosi yang terarah dan kupon
-                    diskon yang ditargetkan.
+            <div class="strategy-card" style="border-top: 3px solid {c3_col};">
+                <h4 style="color:{c3_col};">📦 2. Optimalkan Volume &amp; Stok (C3)</h4>
+                <p>
+                    <strong>C3 Smart Veterans</strong> menyumbang 24,1% pendapatan dengan frekuensi diskon tertinggi (4,34x).
+                    Arahkan kupon terkurasi untuk produk berputar cepat dan paket kebutuhan rumah tangga agar
+                    perputaran inventaris terjaga tanpa menyubsidi segmen atas.
                 </p>
             </div>
             """,
@@ -137,47 +121,59 @@ def _render_key_takeaways() -> None:
     with takeaway_cols[2]:
         st.markdown(
             f"""
-            <div style="
-                background: linear-gradient(135deg, {CLUSTER_COLORS[0]}20, {CLUSTER_COLORS[0]}05);
-                border-radius: 10px;
-                padding: 20px;
-                border: 1px solid {CLUSTER_COLORS[0]}40;
-                height: 260px;
-            ">
-                <h4 style="color:{CLUSTER_COLORS[0]};">📉 Efisiensi Anggaran</h4>
-                <p style="color:#ccc; line-height:1.6;">
-                    Kurangi anggaran promosi berbayar untuk <strong>Cluster 0
-                    (Budget-Conscious)</strong>. Gunakan pendekatan berbiaya
-                    rendah: edukasi produk, konten informatif, dan promosi terbatas.
+            <div class="strategy-card" style="border-top: 3px solid {c0_col};">
+                <h4 style="color:{c0_col};">📉 3. Efisiensi Biaya Akuisisi (C0)</h4>
+                <p>
+                    Korelasi kunjungan web vs belanja bernilai negatif (ρ = −0,476) dipicu tingginya <em>window-shopping</em>
+                    di <strong>C0 (45,9% populasi, hanya 7,6% revenue)</strong>. Pangkas iklan berbayar mahal; gunakan
+                    otomatisasi email berbiaya rendah dan penawaran produk esensial ekonomis.
                 </p>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-
-def render(df: pd.DataFrame = None) -> None:
-    """
-    Merender konten Tab 3: Strategic Business Recommendations.
-
-    Args:
-        df: DataFrame pelanggan.
-    """
-    if df is None:
-        from src.data_loader import load_customer_data
-        df = load_customer_data()
-
-    st.markdown("### 📋 Rekomendasi Strategi Bisnis per Cluster")
-    st.caption(
-        "Klik pada setiap cluster untuk melihat detail Marketing Playbook, "
-        "Retention Strategies, dan Omnichannel Approaches."
+    st.markdown("---")
+    st.markdown("### 📊 Matriks Prioritas Alokasi Fokus &amp; Indikator Keberhasilan")
+    matrix_df = pd.DataFrame(
+        [
+            {
+                "Segmen": "C2: Absolute Sultans",
+                "Prioritas": "Sangat Tinggi (Margin)",
+                "Porsi Revenue": "27,2%",
+                "Kanal Utama": "Katalog Eksklusif & Concierge VIP",
+                "Aksi Kunci": "Early access, paket Wine/Daging premium, pencegahan pasif (Recency > 45 hr)",
+                "KPI Target": "Retensi VIP & rata-rata margin/transaksi",
+            },
+            {
+                "Segmen": "C1: Traditional Affluents",
+                "Prioritas": "Sangat Tinggi (Volume Bernilai)",
+                "Porsi Revenue": "41,0%",
+                "Kanal Utama": "Toko Fisik & Katalog",
+                "Aksi Kunci": "Layanan personal in-store, event komunitas, pengingat belanja berkala",
+                "KPI Target": "Frekuensi kunjungan toko & repeat purchase",
+            },
+            {
+                "Segmen": "C3: Smart Veterans",
+                "Prioritas": "Menengah (Perputaran Stok)",
+                "Porsi Revenue": "24,1%",
+                "Kanal Utama": "Website & Notifikasi Promo",
+                "Aksi Kunci": "Kupon terarah, bundling keluarga, program poin loyalitas",
+                "KPI Target": "Rasio konversi promo & perputaran stok",
+            },
+            {
+                "Segmen": "C0: Budget-Conscious Browsers",
+                "Prioritas": "Efisiensi Biaya",
+                "Porsi Revenue": "7,6%",
+                "Kanal Utama": "Email Otomatis & Push Low-Cost",
+                "Aksi Kunci": "Kurangi iklan berbayar; dorong transaksi pertama produk esensial",
+                "KPI Target": "Penurunan CAC & konversi pembelian awal",
+            },
+        ]
     )
+    st.dataframe(matrix_df, use_container_width=True, hide_index=True)
 
-    # Render each cluster strategy card
-    for cluster_id in range(4):
-        _render_strategy_card(df, cluster_id, expanded=(cluster_id == 0))
-
-    st.divider()
-
-    # Key Takeaways
-    _render_key_takeaways()
+    st.markdown("---")
+    st.markdown("### 📋 Panduan Playbook Rinci per Segmen")
+    for cluster_id in [2, 1, 3, 0]:
+        _render_strategy_card(df, cluster_id, theme_mode=theme_mode, expanded=(cluster_id == 2))

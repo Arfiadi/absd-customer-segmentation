@@ -1,68 +1,147 @@
 /* Import Google Font */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* Global typography */
-html, body {
-    font-family: 'Inter', sans-serif;
+:root {
+    --bg-main: #0E1117;
+    --bg-secondary: #161B26;
+    --bg-card: #1A2130;
+    --bg-card-alt: #141923;
+    --bg-header-grad: linear-gradient(135deg, #1A2234 0%, #0E1117 60%, #152232 100%);
+    --bg-banner: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(45, 212, 191, 0.08));
+    --text-primary: #F8FAFC;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --border-subtle: rgba(148, 163, 184, 0.24);
+    --border-strong: rgba(56, 189, 248, 0.45);
+    --accent: #38BDF8;
+    --accent-alt: #2DD4BF;
 }
 
-.stMarkdown, h1, h2, h3, h4, h5, h6, p, label {
+/* Global typography & surface overrides for Dual-Theme support */
+html, body, .stApp {
     font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main) !important;
+    color: var(--text-primary) !important;
 }
 
-/* Header styling */
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+.main .block-container {
+    background-color: var(--bg-main) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-testid="stHeader"] {
+    background-color: var(--bg-main) !important;
+}
+
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] > div:first-child {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-right: 1px solid var(--border-subtle);
+}
+
+.stMarkdown, h1, h2, h3, h4, h5, h6, p, label, li, span {
+    font-family: 'Inter', sans-serif;
+    color: inherit;
+}
+
+[data-testid="stCaptionContainer"], .stCaption {
+    color: var(--text-secondary) !important;
+    font-size: 0.9rem !important;
+}
+
+/* Header banner */
 .app-header {
-    background: linear-gradient(135deg, #1a1f2e 0%, #0e1117 50%, #1a1230 100%);
-    border-bottom: 1px solid rgba(108, 99, 255, 0.2);
-    padding: 24px 32px;
+    background: var(--bg-header-grad);
+    border: 1px solid var(--border-subtle);
+    border-bottom: 2px solid var(--accent);
+    padding: 20px 26px;
     border-radius: 12px;
-    margin-bottom: 24px;
+    margin-bottom: 16px;
 }
 .app-header h1 {
-    background: linear-gradient(135deg, #6C63FF, #4ECDC4);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-size: 2em;
+    color: var(--text-primary);
+    font-size: 1.75rem;
     font-weight: 700;
     margin: 0;
+    line-height: 1.25;
 }
 .app-header p {
-    color: #888;
-    margin: 4px 0 0;
-    font-size: 0.95em;
+    color: var(--text-secondary);
+    margin: 6px 0 0;
+    font-size: 0.95rem;
 }
 
-/* Metric card enhancement */
-[data-testid="stMetric"] {
-    background: linear-gradient(135deg, #1a1f2e, #151922);
-    border: 1px solid rgba(108, 99, 255, 0.15);
+/* Storytelling callout & Big Idea banners */
+.story-banner {
+    background: var(--bg-banner);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--accent);
     border-radius: 10px;
-    padding: 16px 20px;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-    min-height: 130px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+}
+.story-banner h4 {
+    margin: 0 0 6px 0;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 700;
+}
+.story-banner p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.55;
+}
+
+.callout-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--accent-alt);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 10px 0 16px 0;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    font-size: 0.92rem;
+}
+
+/* Metric cards (WCAG AA contrast) */
+[data-testid="stMetric"] {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 10px;
+    padding: 14px 18px;
+    min-height: 118px;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    transition: transform 0.18s ease, border-color 0.18s ease;
 }
 [data-testid="stMetric"]:hover {
     transform: translateY(-2px);
-    border-color: rgba(108, 99, 255, 0.4);
+    border-color: var(--border-strong) !important;
 }
 [data-testid="stMetricLabel"] {
-    color: #888 !important;
-    font-size: 0.85em !important;
+    color: var(--text-secondary) !important;
+    font-size: 0.88rem !important;
+    font-weight: 500 !important;
 }
 [data-testid="stMetricValue"] {
+    color: var(--text-primary) !important;
     font-weight: 700 !important;
-    font-size: 1.4em !important;
+    font-size: 1.45rem !important;
 }
 
-/* Tab styling */
+/* Tab bar styling */
 .stTabs [data-baseweb="tab-list"] {
-    gap: 4px;
-    background: rgba(26, 31, 46, 0.5);
+    gap: 6px;
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border-subtle);
     border-radius: 10px;
-    padding: 4px;
+    padding: 5px;
     width: 100%;
 }
 .stTabs [data-baseweb="tab"] {
@@ -70,48 +149,83 @@ html, body {
     text-align: center;
     justify-content: center;
     border-radius: 8px;
-    padding: 10px 20px;
-    font-weight: 500;
-    transition: all 0.2s ease;
+    padding: 10px 14px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text-secondary) !important;
+    transition: all 0.18s ease;
 }
 .stTabs [aria-selected="true"] {
-    background: linear-gradient(135deg, #6C63FF33, #6C63FF15);
-    border-bottom: 2px solid #6C63FF !important;
+    background: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border-bottom: 2px solid var(--accent) !important;
 }
 
-/* Expander enhancement */
-.streamlit-expanderHeader {
-    background: rgba(26, 31, 46, 0.6);
+/* Responsive strategy cards (no fixed height clipping) */
+.strategy-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 18px 20px;
+    min-height: 190px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+}
+.strategy-card h4 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+.strategy-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.58;
+    font-size: 0.92rem;
+}
+
+/* Expander & Form */
+.streamlit-expanderHeader,
+[data-testid="stExpander"] details summary {
+    background: var(--bg-card) !important;
+    color: var(--text-primary) !important;
     border-radius: 8px;
+    font-weight: 600;
+}
+[data-testid="stExpander"] {
+    border-color: var(--border-subtle) !important;
+    background: var(--bg-secondary) !important;
+    border-radius: 10px;
+}
+[data-testid="stForm"] {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+/* Inputs & widgets readability in both themes */
+[data-baseweb="select"] > div,
+[data-testid="stNumberInput"] input {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-subtle) !important;
+}
+[data-testid="stWidgetLabel"] p {
+    color: var(--text-primary) !important;
     font-weight: 500;
 }
 
-/* Form enhancement */
-[data-testid="stForm"] {
-    background: rgba(26, 31, 46, 0.4);
-    border: 1px solid rgba(108, 99, 255, 0.1);
-    border-radius: 12px;
-    padding: 24px;
+/* Radio & Buttons */
+.stRadio [role="radiogroup"] label {
+    color: var(--text-primary) !important;
 }
 
 /* Divider */
 hr {
-    border-color: rgba(108, 99, 255, 0.1) !important;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-    width: 6px;
-}
-::-webkit-scrollbar-track {
-    background: #0e1117;
-}
-::-webkit-scrollbar-thumb {
-    background: #6C63FF44;
-    border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: #6C63FF88;
+    border-color: var(--border-subtle) !important;
 }
 
 /* Hide Streamlit branding */

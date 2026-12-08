@@ -1,11 +1,13 @@
 """
-data_loader.py — Pemuatan dan persiapan data historis pelanggan.
+data_loader.py — Pemuatan, pembersihan, dan persiapan data historis pelanggan.
 
-Memuat CSV, melakukan feature engineering yang diperlukan,
+Memuat CSV, menerapkan filter outlier sesuai notebook training (Year_Birth >= 1900
+dan Income < 600.000 -> N = 2.213), melakukan feature engineering yang diperlukan,
 dan menambahkan kolom Cluster melalui batch inference.
 """
 
 import logging
+from typing import Dict
 
 import pandas as pd
 import streamlit as st
@@ -31,12 +33,6 @@ def _engineer_features(df: pd.DataFrame) -> pd.DataFrame:
     Membuat kolom-kolom turunan yang diperlukan model:
     - Age, Education_Level, Living_With, Customer_Tenure
     - Total_Spent, Total_Purchases, Total_Promos, Total_Children
-
-    Args:
-        df: DataFrame mentah dari CSV.
-
-    Returns:
-        DataFrame dengan kolom engineered yang lengkap.
     """
     data = df.copy()
 
@@ -54,7 +50,7 @@ def _engineer_features(df: pd.DataFrame) -> pd.DataFrame:
 
     # Customer_Tenure
     if "Customer_Tenure" not in data.columns and "Dt_Customer" in data.columns:
-        data["Dt_Customer"] = pd.to_datetime(data["Dt_Customer"], format='mixed')
+        data["Dt_Customer"] = pd.to_datetime(data["Dt_Customer"], format="mixed")
         data["Customer_Tenure"] = (data["Dt_Customer"].max() - data["Dt_Customer"]).dt.days
 
     # Total_Spent
@@ -84,37 +80,76 @@ def _engineer_features(df: pd.DataFrame) -> pd.DataFrame:
     return data
 
 
+def compute_data_cleaning_summary() -> Dict[str, int]:
+    """Menghitung ringkasan audit pembersihan data tanpa bergantung pada cache Streamlit."""
+    raw_df = pd.read_csv(DATA_PATH)
+    raw_rows = len(raw_df)
+    non_null_df = raw_df.dropna()
+    non_null_rows = len(non_null_df)
+    missing_rows = raw_rows - non_null_rows
+
+    outlier_birth_rows = int((non_null_df["Year_Birth"] < 1900).sum()) if "Year_Birth" in non_null_df.columns else 0
+    outlier_income_rows = int((non_null_df["Income"] >= 600_000).sum()) if "Income" in non_null_df.columns else 0
+
+    clean_df = non_null_df.copy()
+    if "Year_Birth" in clean_df.columns:
+        clean_df = clean_df[clean_df["Year_Birth"] >= 1900]
+    if "Income" in clean_df.columns:
+        clean_df = clean_df[clean_df["Income"] < 600_000]
+
+    clean_rows = len(clean_df)
+    removed_outliers = non_null_rows - clean_rows
+
+    return {
+        "raw_rows": raw_rows,
+        "missing_rows": missing_rows,
+        "non_null_rows": non_null_rows,
+        "outlier_birth_rows": outlier_birth_rows,
+        "outlier_income_rows": outlier_income_rows,
+        "removed_outliers": removed_outliers,
+        "clean_rows": clean_rows,
+    }
+
+
 @st.cache_data
-def load_customer_data() -> pd.DataFrame:
-    """
-    Memuat data pelanggan dari CSV, melakukan feature engineering,
-    dan menambahkan kolom Cluster melalui batch inference.
+def get_data_cleaning_summary() -> Dict[str, int]:
+    """Versi ter-cache dari ringkasan audit pembersihan data untuk tampilan UI."""
+    return compute_data_cleaning_summary()
 
-    Menggunakan @st.cache_data agar data hanya diproses satu kali.
 
-    Returns:
-        DataFrame lengkap dengan kolom Cluster.
-
-    Raises:
-        FileNotFoundError: Jika file CSV tidak ditemukan.
-    """
+def load_clean_customer_dataframe() -> pd.DataFrame:
+    """Memuat CSV, menyaring missing values & outlier ekstrem, lalu melakukan feature engineering."""
     df = pd.read_csv(DATA_PATH)
     logger.info("Loaded %d rows from %s", len(df), DATA_PATH)
 
-    # Hapus baris yang mengandung NaN (seperti pada kolom Income)
-    df = df.dropna().reset_index(drop=True)
+    # Hapus baris yang mengandung NaN (seperti 24 baris missing Income)
+    df = df.dropna()
 
-    # Feature engineering
+    # Parity filter outlier ekstrem sesuai notebook Revisi_ABSD_Customer_segementation.ipynb (Cell 42)
+    if "Year_Birth" in df.columns:
+        df = df[df["Year_Birth"] >= 1900]
+    if "Income" in df.columns:
+        df = df[df["Income"] < 600_000]
+
+    df = df.reset_index(drop=True)
     df = _engineer_features(df)
+    return df
 
-    # Tambahkan kolom Cluster jika belum ada
+
+@st.cache_data
+def load_customer_data() -> pd.DataFrame:
+    """
+    Memuat data pelanggan bersih (N = 2.213), melakukan feature engineering,
+    dan menambahkan kolom Cluster melalui batch inference.
+    """
+    df = load_clean_customer_dataframe()
+
     if "Cluster" not in df.columns:
-        # Pastikan semua 21 fitur tersedia
         missing = [f for f in FEATURES_B if f not in df.columns]
         if missing:
             logger.warning("Missing features for clustering: %s", missing)
         else:
             df["Cluster"] = predict_cluster_batch(df)
-            logger.info("Cluster labels assigned via batch inference.")
+            logger.info("Cluster labels assigned via batch inference (%d rows).", len(df))
 
     return df
