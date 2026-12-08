@@ -1,96 +1,58 @@
-# 🎯 Customer Segmentation Dashboard
+# 🎯 Customer Segmentation Analytics Dashboard
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://absd-customer-seg.streamlit.app/)
 
-**🌐 Live Deployment:** [https://absd-customer-seg.streamlit.app/](https://absd-customer-seg.streamlit.app/)
+- **🌐 Versi Awal (v1 — `main`):** [https://absd-customer-seg.streamlit.app/](https://absd-customer-seg.streamlit.app/)
+- **🌐 Versi Penugasan 2 (v2 — `feat/storytelling-with-data-refactor`):** [https://customer-seg-after.streamlit.app/](https://customer-seg-after.streamlit.app/)
+- **🚀 Versi UAS Final (v3 — `feat/uas-final-refactor`):** Arsitektur 5-Tab Beralur Cerita (*Awal → Tengah → Akhir*) + Dual-Theme WCAG AA + Validasi Statistik Inferensia.
 
-Proyek ini adalah implementasi *end-to-end* dari analisis segmentasi pelanggan menggunakan algoritma **K-Means Clustering** yang dioptimasi dengan **Principal Component Analysis (PCA)** dan **Robust Scaling**. 
+Proyek ini adalah implementasi *end-to-end* segmentasi pelanggan menggunakan **K-Means Clustering (K = 4)** yang dioptimasi dengan **Robust Scaling** dan **Principal Component Analysis (PCA)** pada 21 fitur perilaku dan demografi (`N = 2.213` pelanggan valid setelah pembersihan data kosong dan 3 outlier ekstrem).
 
-Fase riset dan eksperimen dilakukan menggunakan Jupyter Notebook, dan *Champion Model* yang terpilih (berbasis 21 fitur perilaku dan demografi) di-*deploy* ke dalam bentuk aplikasi web interaktif (*Executive Dashboard*) menggunakan **Streamlit**.
+## ✨ Arsitektur 5 Tab Dashboard (Alur Cerita Data)
 
-## ✨ Fitur Utama (Dashboard Aplikasi)
+Aplikasi Streamlit (`streamlit_app/app.py`) dilengkapi **Dual-Theme Toggle (Mode Gelap & Mode Terang WCAG AA)** dengan palet ramah buta warna (*colorblind-safe*) serta terbagi ke dalam 5 tab progresif:
 
-Aplikasi Streamlit ini dirancang dengan pendekatan *Separation of Concerns* (Modular) dan terbagi menjadi 3 fitur utama:
-1. **📊 Executive Dashboard:** Menampilkan metrik KPI makro bisnis, jumlah pelanggan, proporsi persentase ke-4 klaster, dan visualisasi distribusi segmen.
-2. **🧬 Cluster Persona :** Menganalisis DNA perilaku dari 4 klaster pelanggan (seperti *The Budget-Conscious Browsers*, dll) secara spesifik untuk tiap klaster.
-3. **🔮 Live Predictor:** Fitur *machine learning inference* secara *real-time*. Tim marketing dapat memasukkan data pelanggan baru ke dalam formulir, dan sistem akan memprediksi masuk ke klaster mana pelanggan tersebut.
+1. **Tab 1 — Ringkasan Eksekutif (*Awal Cerita*):** Banner *Big Idea* yang dihitung dinamis dari data (`32,4%` pelanggan C1+C2 menyumbang `68,3%` total revenue), KPI makro, kontrol *Sorot Fokus Segmen*, serta visualisasi populasi, revenue, Value vs Engagement, dan komposisi produk.
+2. **Tab 2 — Profil Segmen (*Tengah Cerita 1*):** Matriks heatmap berlabel manusiawi dan terkelompok, kartu persona interaktif, perbandingan perilaku & produk vs rata-rata global, histogram usia berbasis persentase, serta *Income Boxplot* bebas outlier ekstrem.
+3. **Tab 3 — Validasi Statistik (*Tengah Cerita 2 — Inferensia*):** Uji prasyarat (Shapiro-Wilk & Levene), peringkat *effect size* ($\varepsilon^2$) Kruskal-Wallis, sorotan temuan non-signifikan pada `Recency` ($p = 0{,}956$), eksplorator Post-Hoc Mann-Whitney U (Holm-Bonferroni), uji asosiasi Chi-Square + Cramér's V, dan korelasi Spearman.
+4. **Tab 4 — Rekomendasi Strategis (*Akhir Cerita 1*):** Tiga pilar keputusan manajemen, matriks prioritas & KPI target, serta *playbook* pemasaran, retensi (termasuk mitigasi *dormancy* merata pada C1 & C2), dan omnichannel.
+5. **Tab 5 — Simulasi Prediksi (*Akhir Cerita 2*):** Formulir inferensi *real-time* (`RobustScaler → PCA → KMeans`), dilengkapi 4 tombol **Muat Profil Contoh (1-Klik)** serta grafik posisi pelanggan baru di atas sebaran 4 segmen.
 
-## 📂 Struktur Tree Proyek
-
-Proyek ini menggunakan arsitektur modular (memisahkan logika UI, backend, dan model) untuk memudahkan *maintenance* dan skalabilitas *deployment*.
+## 📂 Struktur Direktori Proyek
 
 ```text
 absd-customer-segmentation/
 │
-├── requirements.txt            # Dependensi library untuk deployment cloud (root)
-├── notebook/                   # 📓 Eksperimen & Analisis Awal (Jupyter)
-├── data/                       # 📂 PENYIMPANAN DATA MENTAH
-│
-└── streamlit_app/              # 🖥️ APLIKASI WEB STREAMLIT
-    ├── app.py                  # 🚀 TITIK MASUK UTAMA (Main Entry Point)
-    ├── requirements.txt        # Dependensi aplikasi lokal
-    ├── config/                 # ⚙️ Konfigurasi warna, fitur, dan persona klaster
-    ├── data/                   # Data CSV hasil clustering
-    ├── models/                 # 🧠 Artefak model (.pkl) hasil training
-    ├── src/                    # Logika Backend (Data loader, inference, visualizer)
-    └── tabs/                   # 🎨 Logika Frontend (Dashboard, Profiling, Predictor)
+├── requirements.txt            # Dependensi aplikasi & analisis statistik (termasuk scipy)
+├── notebook/                   # Eksperimen & pemodelan awal (Jupyter Notebook)
+├── data/                       # Dataset mentah (marketing_campaign.csv)
+├── docs/
+│   ├── streamlit_features.md   # Dokumentasi fitur aplikasi Streamlit v3
+│   └── uas/                    # Skrip inferensia, gambar 300-DPI, Laporan UAS, PPT, & Naskah Video
+└── streamlit_app/              # Aplikasi Web Streamlit
+    ├── app.py                  # Entry point & Dual-Theme Orchestrator
+    ├── assets/style.css        # CSS berbasis variabel tema WCAG AA
+    ├── config/settings.py      # Token tema, label Indonesia, persona, & preset demo
+    ├── data/                   # Dataset untuk aplikasi
+    ├── models/                 # Artefak .pkl (robust_scaler, pca_model, kmeans_champion)
+    ├── src/                    # Backend: data_loader, inference, statistics, visualizer
+    └── tabs/                   # Frontend 5 tab: dashboard, profiling, inference, recommendations, predictor
 ```
 
 ## 🛠️ Instalasi & Cara Menjalankan Aplikasi Lokal
 
-Jika Anda ingin menjalankan aplikasi dashboard Streamlit ini di komputer lokal Anda, ikuti langkah-langkah berikut:
-
-**1. Clone Repositori**
-
 ```bash
 git clone https://github.com/Arfiadi/absd-customer-segmentation.git
 cd absd-customer-segmentation
-```
-
-**2. Buat Virtual Environment (Opsional namun sangat direkomendasikan)**
-
-```bash
-python -m venv venv
-# Windows:
-venv\Scripts\activate
-# Mac/Linux:
-source venv/bin/activate
-```
-
-**3. Install Dependensi**
-
-```bash
 pip install -r requirements.txt
-```
-
-**4. Jalankan Aplikasi Streamlit**
-
-```bash
 cd streamlit_app
 streamlit run app.py
 ```
 
-Aplikasi akan otomatis terbuka di *browser* Anda pada alamat `http://localhost:8501`.
+Aplikasi berjalan pada `http://localhost:8501`.
 
-## 🔬 Catatan Metodologi
+## 🔬 Catatan Metodologi & Tech Stack
 
-Analisis data dilakukan melalui perbandingan berbagai skenario arsitektur fitur. Model final (**Experiment B**) ditetapkan sebagai *Champion Model* dengan spesifikasi:
-
-* **Algoritma:** K-Means
-* **Jumlah Fitur:** 21 Fitur (Sinyal Promo Terpusat + Demografi)
-* **Preprocessing:** RobustScaler (meredam *outlier* pada nilai finansial) + PCA (Reduksi Dimensi & Mengatasi Multikolinearitas).
-* **Performa Metrik:** Silhouette Score = `0.5012` | Davies-Bouldin Index = `0.7714`
-
-*(Untuk detail lengkap mengenai EDA, perbandingan K-Means vs K-Prototypes, dan evaluasi matematis lainnya, silakan lihat file `.ipynb` di dalam repositori ini).*
-
-## 💻 Tech Stack
-
-* **Python 3.x**
-* **Machine Learning:** Scikit-Learn
-* **Data Manipulation:** Pandas, NumPy
-* **Data Visualization:** Plotly, Matplotlib, Seaborn
-* **Web Deployment:** Streamlit
-
-```
-
-```
+- **Pembersihan Data:** `2.240` baris mentah → `24` baris *missing Income* dihapus → `3` outlier ekstrem dihapus (`Year_Birth < 1900` & `Income >= \$600.000`) → **`2.213` pelanggan valid**.
+- **Model Champion (Skenario B):** K-Means (`K = 4`), 21 fitur, `RobustScaler` + `PCA` (`Silhouette Score = 0,5012`, `Davies-Bouldin Index = 0,7714`).
+- **Tech Stack:** Python 3, Streamlit, Plotly, Scikit-Learn, SciPy, Pandas, NumPy, Joblib, Matplotlib.

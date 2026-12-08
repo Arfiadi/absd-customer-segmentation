@@ -1,0 +1,6 @@
+Pasangan,Variabel_X,Variabel_Y,Spearman_rho,p_value,Signifikan
+Frekuensi Transaksi vs Total Pengeluaran,Total_Purchases,Total_Spent,0.9101622717315303,0.0,True
+Pendapatan Tahunan vs Total Pengeluaran,Income,Total_Spent,0.8531097309666853,0.0,True
+Jumlah Tanggungan Anak vs Total Pengeluaran,Total_Children,Total_Spent,-0.4838517159708135,3.0806495967063535e-130,True
+Kunjungan Web/Bulan vs Total Pengeluaran,NumWebVisitsMonth,Total_Spent,-0.47582964694388324,1.9853056046241404e-125,True
+Transaksi Diskon/Deals vs Total Pengeluaran,NumDealsPurchases,Total_Spent,-0.015108476742338077,0.4774685153871665,False

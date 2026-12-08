@@ -1,0 +1,5 @@
+Fitur,Label,Tipe_Validasi,Chi2,df,p_value,p_MonteCarlo,p_Efektif,Cramers_V,Min_Expected,Catatan_Asumsi,Signifikan
+Total_Children,Total Tanggungan Anak,Validasi Eksternal (di luar PCA),802.493421818961,9,6.1781556452928905e-167,,6.1781556452928905e-167,0.3476717521006855,5.422503389064619,Asumsi frekuensi harapan >= 5 terpenuhi,True
+Education,Tingkat Pendidikan,Fitur Pembentuk Model (PCA),136.97594449262203,12,2.4397408600212507e-23,,2.4397408600212507e-23,0.14363848556083525,5.856303660189788,Asumsi frekuensi harapan >= 5 terpenuhi,True
+Complain,Riwayat Komplain,Fitur Pembentuk Model (PCA),4.066510496309117,3,0.2543711829098371,0.38846115388461155,0.38846115388461155,0.042866718780330264,2.2774514234071397,Min expected < 5; diverifikasi Monte Carlo (10.000 simulasi),False
+Living_With,Status Pasangan,Fitur Pembentuk Model (PCA),2.263761789751466,3,0.5194987106284865,,0.5194987106284865,0.03198340191537155,85.1333032083145,Asumsi frekuensi harapan >= 5 terpenuhi,False
