@@ -15,7 +15,7 @@ Aplikasi Streamlit (`streamlit_app/app.py`) dilengkapi **Dual-Theme Toggle (Mode
 1. **Tab 1 — Ringkasan Eksekutif *(Makro & KPI)*:** 4 KPI Hybrid (Total Pendapatan `\$1.34M` / `68,3%` C1+C2, Pelanggan Valid `2.213`, *Leading Risk* VIP Pasif `55,6%`, *Counter-Metric* Rasio Diskon VIP `8,3%`), kontrol *Sorot Fokus Segmen*, serta 3 visualisasi makro reaktif (populasi, revenue, Value vs Engagement).
 2. **Tab 2 — Profil Segmen *(Perilaku, Produk & Demografi)*:** Perbandingan makro antar-segmen (Heatmap 18 fitur berlabel manusiawi + 100% Stacked Bar komposisi kategori produk) serta *drill-down* per segmen (kartu persona, 4 metrik vs global, behavioral & spending bar, histogram usia persentase, *Income Boxplot* bebas outlier ekstrem).
 3. **Tab 3 — Rekomendasi Strategis *(Prioritas & Playbook)*:** Matriks prioritas & KPI target, serta *playbook* pemasaran, retensi (termasuk mitigasi *dormancy* merata pada C1 & C2), dan omnichannel per segmen.
-4. **Tab 4 — Simulasi Prediksi *(Implementasi Operasional)*:** Formulir inferensi *real-time* (`RobustScaler → PCA → KMeans`), dilengkapi 4 tombol **Muat Profil Contoh (1-Klik)** serta grafik posisi pelanggan baru di atas sebaran 4 segmen.
+4. **Tab 4 — Pemetaan Segmen *(Implementasi Operasional)*:** Formulir pemetaan *centroid* terdekat *real-time* (`RobustScaler → PCA → KMeans`), dilengkapi 4 tombol **Muat Profil Contoh (1-Klik)** serta grafik posisi pelanggan baru di atas sebaran 4 segmen.
 
 > **Analisis Inferensia Lengkap:** Seluruh pengujian statistik (Shapiro-Wilk, Levene, Kruskal-Wallis $\varepsilon^2$, Post-Hoc Mann-Whitney U + Holm-Bonferroni, Chi-Square + Cramér's V, dan Spearman) tersedia pada skrip & laporan di [`docs/uas/`](docs/uas/) agar dashboard tetap berfokus pada keputusan bisnis.
 

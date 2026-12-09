@@ -214,7 +214,7 @@ def build_pptx() -> str:
         "1. Acceptance (Kredibilitas) — Koreksi Cacat Kritis",
         "• Banner Penugasan 2 keliru menulis '>80%' revenue (aktual: 68,27%). Kini dihitung dinamis dari data.\n"
         "• Filter outlier disamakan (N = 2.213) sehingga boxplot bebas anomali $666.666.\n"
-        "• KPI Tab 1 di-upgrade ke 4 KPI Hybrid (Skala + Leading Risk + Counter-Metric); uji inferensia dipisah ke Laporan/PPT agar dashboard fokus pada keputusan bisnis; ditambah 4 Preset Profil pada Live Predictor.",
+        "• KPI Tab 1 di-upgrade ke 4 KPI Hybrid (Skala + Leading Risk + Counter-Metric); uji inferensia dipisah ke Laporan/PPT agar dashboard fokus pada keputusan bisnis; ditambah 4 Preset Profil pada Pemetaan Segmen.",
         ORANGE,
     )
     _add_card(
@@ -293,7 +293,7 @@ def build_pptx() -> str:
         ("Tab 1: Ringkasan Eksekutif (Makro & KPI)", "Tunjukkan Dual-Theme Toggle (Terang ↔ Gelap), 4 KPI Hybrid (68,3% rev, 55,6% VIP pasif), radio Sorot Fokus Segmen, dan 3 grafik makro reaktif.", TEAL),
         ("Tab 2: Profil Segmen (Perilaku, Produk & Demografi)", "Heatmap berlabel Indonesia + Komposisi Produk, lalu pilih C2 Sultan → tunjukkan histogram usia persentase & Income Boxplot bebas outlier.", BLUE),
         ("Tab 3: Rekomendasi Strategis (Prioritas & Playbook)", "Matriks prioritas alokasi anggaran & KPI target, serta playbook retensi (mitigasi dormancy Recency > 45 hari pada C1 & C2).", AMBER),
-        ("Tab 4: Simulasi Prediksi (Operasional)", "Uji 1-klik Preset C2 Sultan pada Live Predictor (RobustScaler → PCA → KMeans) beserta plot posisi pelanggan baru.", ORANGE),
+        ("Tab 4: Pemetaan Segmen (Operasional)", "Uji 1-klik Preset C2 Sultan pada Pemetaan Segmen berbasis centroid terdekat (RobustScaler → PCA → KMeans) beserta plot posisi pelanggan baru.", ORANGE),
     ]
     y_pos = 1.65
     for title_s, desc_s, col_s in demo_steps:

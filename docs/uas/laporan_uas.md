@@ -111,7 +111,7 @@ Pengujian terhadap seluruh `14` fitur numerik pada `N = 2.213` menunjukkan:
 1. **Tab 1 — Ringkasan Eksekutif *(Makro & KPI)*:** Menyajikan 4 KPI Hybrid (Skala Makro + *Leading Risk* + *Counter-Metric*) lengkap dengan *tooltip* definisi, kontrol sorot segmen, serta 3 grafik makro reaktif (populasi, revenue, Value vs Engagement).
 2. **Tab 2 — Profil Segmen *(Perilaku, Produk & Demografi)*:** Perbandingan makro (heatmap terkelompok + 100% stacked bar kategori produk), kartu persona, 4 metrik vs global, behavioral & spending bar, histogram usia persentase, serta *Income Boxplot* bersih.
 3. **Tab 3 — Rekomendasi Strategis *(Prioritas & Playbook)*:** Matriks prioritas & KPI target beserta playbook pemasaran, retensi (termasuk mitigasi *dormancy* `Recency > 45 hari` pada C1 & C2), dan omnichannel per klaster.
-4. **Tab 4 — Simulasi Prediksi *(Implementasi Operasional)*:** Prediksi segmen *real-time* (`RobustScaler → PCA → KMeans`), 4 tombol preset 1-klik, dan plot posisi pelanggan baru.
+4. **Tab 4 — Pemetaan Segmen *(Implementasi Operasional)*:** Pemetaan segmen berbasis *centroid* terdekat secara *real-time* (`RobustScaler → PCA → KMeans`), 4 tombol preset 1-klik, dan plot posisi pelanggan baru.
 
 *(Slot Lampiran Screenshot Live Dashboard Tab 1–4 pada dokumen `.docx`)*
 

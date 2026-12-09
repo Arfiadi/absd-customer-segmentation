@@ -359,7 +359,7 @@ def build_docx() -> str:
     _add_callout(
         doc,
         "[SLOT SCREENSHOT LIVE DASHBOARD UAS — TAB 1 HINGGA TAB 4]",
-        "Tempelkan tangkapan layar aplikasi Streamlit final (Mode Gelap / Mode Terang) untuk Tab 1 (Ringkasan Eksekutif), Tab 2 (Profil Segmen), Tab 3 (Rekomendasi Strategis), dan Tab 4 (Simulasi Prediksi) sebelum mengonversi laporan ke PDF.",
+        "Tempelkan tangkapan layar aplikasi Streamlit final (Mode Gelap / Mode Terang) untuk Tab 1 (Ringkasan Eksekutif), Tab 2 (Profil Segmen), Tab 3 (Rekomendasi Strategis), dan Tab 4 (Pemetaan Segmen) sebelum mengonversi laporan ke PDF.",
         fill_hex="F8FAFC",
     )
 

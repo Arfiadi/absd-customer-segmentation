@@ -3,7 +3,7 @@ app.py — Titik masuk utama aplikasi Customer Segmentation Analytics (Versi UAS
 
 Mengkonfigurasi halaman Streamlit, mengelola Dual-Theme (Mode Gelap / Terang WCAG AA),
 memeriksa artefak ML & ringkasan pembersihan data (N = 2.213), dan mengorkestrasikan
-4 tab bisnis & operasional (Ringkasan Eksekutif → Profil Segmen → Rekomendasi → Prediksi).
+4 tab bisnis & operasional (Ringkasan Eksekutif → Profil Segmen → Rekomendasi → Pemetaan Segmen).
 """
 
 import base64
@@ -107,7 +107,7 @@ with header_cols[0]:
         f"""
         <div class="app-header">
             <h1 style="display:flex; align-items:center;">{img_tag} Customer Segmentation Analytics</h1>
-            <p>Segmentasi Pelanggan, Profil Perilaku, Strategi Retensi &amp; Simulasi Prediksi (N = 2.213)</p>
+            <p>Segmentasi Pelanggan, Profil Perilaku, Strategi Retensi &amp; Pemetaan Segmen (N = 2.213)</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -185,7 +185,7 @@ tab1, tab2, tab3, tab4 = st.tabs([
     "1. Ringkasan Eksekutif",
     "2. Profil Segmen",
     "3. Rekomendasi Strategis",
-    "4. Simulasi Prediksi",
+    "4. Pemetaan Segmen",
 ])
 
 with tab1:

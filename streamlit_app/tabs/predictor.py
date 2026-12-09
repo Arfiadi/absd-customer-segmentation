@@ -1,5 +1,5 @@
 """
-predictor.py — Tab 4: Simulasi Prediksi Pelanggan Baru (AKHIR CERITA — IMPLEMENTASI).
+predictor.py — Tab 4: Pemetaan Segmen Pelanggan Baru (AKHIR CERITA — IMPLEMENTASI).
 
 Menyediakan tombol 1-klik Muat Profil Contoh (4 persona terverifikasi) untuk
 mempercepat demonstrasi operasional, menjalankan pipeline RobustScaler -> PCA -> KMeans,
@@ -69,7 +69,7 @@ def _apply_preset(preset_id: int) -> None:
 
 
 def _render_prediction_result(cluster_id: int, theme_mode: str) -> None:
-    """Merender kartu hasil prediksi segmen beserta rencana aksi prioritas."""
+    """Merender kartu hasil pemetaan segmen beserta rencana aksi prioritas."""
     persona = CLUSTER_PERSONAS[cluster_id]
     c_color = get_cluster_color(cluster_id, theme_mode)
 
@@ -77,7 +77,7 @@ def _render_prediction_result(cluster_id: int, theme_mode: str) -> None:
         f"""
         <div class="callout-box" style="border-left: 5px solid {c_color}; text-align:left;">
             <h2 style="color:{c_color}; margin: 0 0 4px 0;">
-                {persona['emoji']} Hasil Prediksi: Cluster {cluster_id} — {persona['name']}
+                {persona['emoji']} Hasil Pemetaan: Cluster {cluster_id} — {persona['name']}
             </h2>
             <p style="margin:0; font-size:0.95rem; opacity:0.88;">
                 {persona['subtitle']}
@@ -94,9 +94,9 @@ def _render_prediction_result(cluster_id: int, theme_mode: str) -> None:
 
 
 def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
-    """Merender konten Tab 4: Simulasi Prediksi Pelanggan Baru."""
+    """Merender konten Tab 4: Pemetaan Segmen Pelanggan Baru."""
     st.caption(
-        "Simulasi klasifikasi segmen pelanggan baru secara real-time menggunakan pipeline terlatih (RobustScaler → PCA → KMeans)."
+        "Simulasi pemetaan segmen pelanggan baru secara real-time berdasarkan jarak centroid terdekat (RobustScaler → PCA → KMeans)."
     )
 
     numeric_df = df.select_dtypes(include="number")
@@ -111,7 +111,7 @@ def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
                 _apply_preset(idx)
 
     if "active_preset_name" in st.session_state:
-        st.caption(f"Profil contoh aktif di formulir: **{st.session_state['active_preset_name']}**. Klik tombol prediksi di bawah untuk melihat hasilnya.")
+        st.caption(f"Profil contoh aktif di formulir: **{st.session_state['active_preset_name']}**. Klik tombol pemetaan di bawah untuk melihat segmennya.")
 
     edu_options = list(EDUCATION_MAP.keys())
     mar_options = list(MARITAL_MAP.keys())
@@ -174,7 +174,7 @@ def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
                 key="pred_Complain",
             )
 
-        submitted = st.form_submit_button("🚀 Prediksi Segmen Pelanggan", use_container_width=True, type="primary")
+        submitted = st.form_submit_button("🎯 Petakan Segmen Pelanggan", use_container_width=True, type="primary")
 
     if submitted:
         input_data = {
@@ -207,13 +207,13 @@ def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
             st.error(f"⚠️ Fitur berikut tidak tersedia: {missing_features}.")
             return
 
-        with st.spinner("Menjalankan pipeline inferensi..."):
+        with st.spinner("Memetakan pelanggan ke segmen terdekat..."):
             cluster_id = predict_cluster(input_df)
 
         if cluster_id is not None:
             user_spent = float(mnt_wines + mnt_fruits + mnt_meat + mnt_fish + mnt_sweet + mnt_gold)
             user_purchases = float(web_purchases + catalog_purchases + store_purchases)
-            st.success("✅ Prediksi berhasil dijalankan!")
+            st.success("✅ Pemetaan segmen berhasil dijalankan!")
 
             res_cols = st.columns([1.15, 1.0])
             with res_cols[0]:

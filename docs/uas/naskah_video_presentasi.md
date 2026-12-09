@@ -22,7 +22,7 @@
 | `00:00 – 00:45` | **Slide 1–2** | Pembukaan & *The Big Idea* (Awal Cerita) | Sub-CPMK.5 (Konteks & Hook) |
 | `00:45 – 02:15` | **Slide 3–4** | Data (`N = 2.213`) & Evaluasi Penugasan 2 → UAS | Sub-CPMK.4 (4 Prinsip Desain) |
 | `02:15 – 03:45` | **Slide 5–6** | Bukti Inferensia (`ε²`, `Recency`, Paradoks Web/Diskon) | Sub-CPMK.5 (Analisis Inferensia) |
-| `03:45 – 07:40` | **Slide 7 → Browser Live** | **Live Demo 4 Tab Dashboard** (Toggle Tema, 4 KPI Hybrid, Heatmap & Produk, Playbook, Preset Prediktor) | Sub-CPMK.4 & Sub-CPMK.5 |
+| `03:45 – 07:40` | **Slide 7 → Browser Live** | **Live Demo 4 Tab Dashboard** (Toggle Tema, 4 KPI Hybrid, Heatmap & Produk, Playbook, Pemetaan Segmen) | Sub-CPMK.4 & Sub-CPMK.5 |
 | `07:40 – 08:30` | **Slide 8–9** | Rangkuman Peta Aksi & Penutup | Sub-CPMK.5 (Akhir Cerita) |
 
 ---
@@ -78,9 +78,9 @@
   > *(Klik Tab 3)*
   > "Masuk ke Tab 3 untuk peta aksi bisnis. Di sini tersaji **Matriks Prioritas Alokasi Fokus** lengkap dengan kanal utama dan KPI target per segmen, diikuti *playbook* pemasaran, retensi — termasuk pemicu *re-engagement* saat `Recency` VIP melewati 45 hari — serta pendekatan omnichannel."
 
-- **`[06:45 – 07:40]` Tab 4 — Simulasi Prediksi (Implementasi Operasional):**
+- **`[06:45 – 07:40]` Tab 4 — Pemetaan Segmen (Implementasi Operasional):**
   > *(Klik Tab 4)*
-  > "Terakhir, agar model dapat langsung dipakai tim operasional, tersedia fitur **Simulasi Prediksi**. Dengan tombol **Muat Profil Contoh**, saya cukup klik satu kali — misalnya **Profil C2: Sultan** — lalu tekan **Prediksi Segmen Pelanggan**. Pipeline `RobustScaler → PCA → KMeans` langsung mengklasifikasikan pelanggan tersebut ke **Cluster 2: Absolute Sultans**, memetakan posisinya dengan ikon bintang di atas sebaran populasi, dan menampilkan tindakan prioritas pemasarannya."
+  > "Terakhir, agar model klastering dapat langsung dipakai tim operasional, tersedia fitur **Pemetaan Segmen**. Dengan tombol **Muat Profil Contoh**, saya cukup klik satu kali — misalnya **Profil C2: Sultan** — lalu tekan **Petakan Segmen Pelanggan**. Pipeline `RobustScaler → PCA → KMeans` langsung memetakan pelanggan tersebut berdasarkan *centroid* terdekat ke **Cluster 2: Absolute Sultans**, menandai posisinya dengan ikon bintang di atas sebaran populasi, dan menampilkan tindakan prioritas pemasarannya."
 
 ---
 

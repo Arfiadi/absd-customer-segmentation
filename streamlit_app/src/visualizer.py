@@ -1080,7 +1080,7 @@ def create_predictor_position_chart(
     _apply_defaults(
         fig,
         theme_mode=theme_mode,
-        title=dict(text=f"Posisi Pelanggan Baru vs Populasi Segmen (Prediksi: {pred_persona['short_name']})"),
+        title=dict(text=f"Posisi Pelanggan Baru vs Populasi Segmen (Segmen: {pred_persona['short_name']})"),
         xaxis=dict(title="Total Transaksi (x)", gridcolor=theme["grid"], tickfont=dict(size=11)),
         yaxis=dict(title="Total Pengeluaran ($)", gridcolor=theme["grid"], tickfont=dict(size=11)),
         height=385,

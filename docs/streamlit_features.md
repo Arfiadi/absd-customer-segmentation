@@ -26,6 +26,6 @@ Aplikasi dashboard ini dirancang berorientasi keputusan bisnis dan operasional d
 - **Matriks Prioritas & KPI Target:** Tabel ringkas alokasi fokus, kanal utama, aksi kunci, dan indikator keberhasilan per segmen.
 - **Playbook Rinci per Segmen:** Strategi Pemasaran, Retensi (mencakup mitigasi *dormancy* berbasis `Recency > 45 hari` untuk C1 & C2), dan Pendekatan Omnichannel.
 
-## 4️⃣ Tab 4: Simulasi Prediksi *(Akhir Cerita — Implementasi Operasional)*
+## 4️⃣ Tab 4: Pemetaan Segmen *(Akhir Cerita — Implementasi Operasional)*
 - **Tombol Muat Profil Contoh (1-Klik):** Empat tombol preset terverifikasi untuk mengisi seluruh 21 field secara otomatis saat demo atau simulasi cepat.
-- **Real-Time Pipeline & Visual Posisi:** Menjalankan `RobustScaler → PCA → KMeans`, menampilkan ringkasan segmen hasil prediksi, daftar tindakan prioritas pemasaran, dan grafik posisi pelanggan baru di atas sebaran 4 segmen.
+- **Real-Time Pipeline & Visual Posisi:** Menjalankan `RobustScaler → PCA → KMeans` (jarak *centroid* terdekat), menampilkan ringkasan segmen hasil pemetaan, daftar tindakan prioritas pemasaran, dan grafik posisi pelanggan baru di atas sebaran 4 segmen.
