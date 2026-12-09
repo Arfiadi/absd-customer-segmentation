@@ -51,6 +51,7 @@ def _render_key_stats(cluster_id: int, df: pd.DataFrame) -> None:
     cluster_data = df[df["Cluster"] == cluster_id]
     global_mean = df.select_dtypes(include="number").mean()
     cluster_mean = cluster_data.select_dtypes(include="number").mean()
+    cluster_median = cluster_data.select_dtypes(include="number").median()
 
     stat_cols = st.columns(4)
     stats = [
@@ -63,13 +64,20 @@ def _render_key_stats(cluster_id: int, df: pd.DataFrame) -> None:
     for col, (label, feature, fmt) in zip(stat_cols, stats):
         if feature in cluster_mean.index:
             val = float(cluster_mean[feature])
+            med_val = float(cluster_median[feature])
             glob = float(global_mean[feature])
             delta = val - glob
             sign = "+" if delta >= 0 else "-"
             delta_str = f"{sign}{fmt.format(abs(delta))} vs global"
             d_color = "off" if feature in {"Age", "Recency"} else "normal"
             with col:
-                st.metric(label=label, value=fmt.format(val), delta=delta_str, delta_color=d_color)
+                st.metric(
+                    label=label,
+                    value=fmt.format(val),
+                    delta=delta_str,
+                    delta_color=d_color,
+                    help=f"Median segmen: {fmt.format(med_val)} | Rata-rata global: {fmt.format(glob)}",
+                )
 
 
 def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:

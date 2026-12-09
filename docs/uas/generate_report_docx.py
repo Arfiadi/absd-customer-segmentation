@@ -348,8 +348,8 @@ def build_docx() -> str:
         ],
         [
             "Acceptance",
-            "Klaim banner Tugas 2 keliru menulis '>80%' revenue (aktual: 68,27%); data_loader.py meloloskan 3 outlier ekstrem ($666.666 & usia >114); belum ada uji inferensia; input predictor manual 21 field.",
-            "Narasi banner dihitung dinamis (N = 2.213); parity filter outlier notebook; penambahan Tab 3 Validasi Statistik; 4 tombol Preset Profil Contoh (1-klik) + grafik posisi pelanggan baru.",
+            "Klaim banner Tugas 2 keliru menulis '>80%' revenue (aktual: 68,27%); data_loader.py meloloskan 3 outlier ekstrem ($666.666 & usia >114); KPI awal hanya statistik deskriptif tanpa leading/counter-metric; belum ada uji inferensia; input predictor manual 21 field.",
+            "Narasi banner dihitung dinamis (N = 2.213); parity filter outlier notebook; upgrade 4 KPI Tab 1 (Lagging 68,3%, Ratio 12,7x + median $397, Leading Risk 55,6% VIP Recency > 45 hr, Counter-Metric diskon VIP 8,3%); Tab 3 Validasi Statistik; 4 Preset 1-klik.",
         ],
     ]
     _add_styled_table(doc, ["Prinsip Desain", "Evaluasi Dashboard Penugasan 2 (Before)", "Perbaikan Versi UAS (After)"], eval_rows)
