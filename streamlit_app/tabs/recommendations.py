@@ -9,7 +9,7 @@ dan matriks prioritas alokasi anggaran.
 import pandas as pd
 import streamlit as st
 
-from config.settings import CLUSTER_PERSONAS, get_cluster_color, get_theme
+from config.settings import CLUSTER_PERSONAS, get_cluster_color
 
 
 def _render_strategy_card(
@@ -35,15 +35,6 @@ def _render_strategy_card(
     )
 
     with st.expander(expander_title, expanded=expanded):
-        st.markdown(
-            f"""
-            <div class="callout-box" style="border-left-color: {c_color}; margin-top:4px;">
-                {persona['description']}
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
         strat_cols = st.columns(3)
         with strat_cols[0]:
             st.markdown(f"<h4 style='color:{c_color};'>🎯 Strategi Pemasaran</h4>", unsafe_allow_html=True)
@@ -63,77 +54,10 @@ def _render_strategy_card(
 
 def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
     """Merender konten Tab 4: Rekomendasi Strategis."""
-    theme = get_theme(theme_mode)
-
-    st.markdown(
-        """
-        <div class="story-banner">
-            <h4>🚀 Tahap Akhir Cerita — Peta Aksi Strategis Berbasis Bukti</h4>
-            <p>
-                Berbekal temuan kontribusi pendapatan (Tab 1), profil perilaku (Tab 2), dan validasi inferensia
-                bahwa <strong>jeda belanja (<em>Recency</em> ~49 hari) seragam di semua segmen</strong> (Tab 3),
-                fokus alokasi anggaran pemasaran disusun ke dalam tiga pilar prioritas di bawah ini.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    st.caption(
+        "Matriks prioritas alokasi fokus dan panduan taktis pemasaran, retensi, serta omnichannel untuk tiap segmen."
     )
 
-    # --- 3 Pilar Eksekutif (Kartu Responsif tanpa fixed height clipping) ---
-    st.markdown("### 💡 Tiga Pilar Keputusan Manajemen")
-    takeaway_cols = st.columns(3)
-
-    c1_col = get_cluster_color(1, theme_mode)
-    c2_col = get_cluster_color(2, theme_mode)
-    c3_col = get_cluster_color(3, theme_mode)
-    c0_col = get_cluster_color(0, theme_mode)
-
-    with takeaway_cols[0]:
-        st.markdown(
-            f"""
-            <div class="strategy-card" style="border-top: 3px solid {c2_col};">
-                <h4 style="color:{c2_col};">💰 1. Lindungi Mesin Profit (C1 &amp; C2)</h4>
-                <p>
-                    <strong>C1 (41,0% revenue)</strong> dan <strong>C2 (27,2% revenue)</strong> menyumbang 68,3% total pendapatan.
-                    Fokus pada eksklusivitas, layanan toko fisik, serta <strong>pemicu re-engagement proaktif saat
-                    <em>Recency</em> melewati 45 hari</strong> tanpa menggerus margin lewat diskon umum.
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    with takeaway_cols[1]:
-        st.markdown(
-            f"""
-            <div class="strategy-card" style="border-top: 3px solid {c3_col};">
-                <h4 style="color:{c3_col};">📦 2. Optimalkan Volume &amp; Stok (C3)</h4>
-                <p>
-                    <strong>C3 Smart Veterans</strong> menyumbang 24,1% pendapatan dengan frekuensi diskon tertinggi (4,34x).
-                    Arahkan kupon terkurasi untuk produk berputar cepat dan paket kebutuhan rumah tangga agar
-                    perputaran inventaris terjaga tanpa menyubsidi segmen atas.
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    with takeaway_cols[2]:
-        st.markdown(
-            f"""
-            <div class="strategy-card" style="border-top: 3px solid {c0_col};">
-                <h4 style="color:{c0_col};">📉 3. Efisiensi Biaya Akuisisi (C0)</h4>
-                <p>
-                    Korelasi kunjungan web vs belanja bernilai negatif (ρ = −0,476) dipicu tingginya <em>window-shopping</em>
-                    di <strong>C0 (45,9% populasi, hanya 7,6% revenue)</strong>. Pangkas iklan berbayar mahal; gunakan
-                    otomatisasi email berbiaya rendah dan penawaran produk esensial ekonomis.
-                </p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    st.markdown("---")
     st.markdown("### 📊 Matriks Prioritas Alokasi Fokus &amp; Indikator Keberhasilan")
     matrix_df = pd.DataFrame(
         [

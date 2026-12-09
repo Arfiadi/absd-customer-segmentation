@@ -36,20 +36,8 @@ def _fmt_p(p_val: float) -> str:
 
 def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
     """Merender konten Tab 3: Validasi Statistik (Analisis Inferensia)."""
-    st.markdown(
-        """
-        <div class="story-banner">
-            <h4>🧪 Tahap Tengah Cerita (Bagian 2) — Validasi Statistik &amp; Analisis Inferensia</h4>
-            <p>
-                Apakah perbedaan antar-keempat segmen benar-benar bermakna secara statistik atau sekadar kebetulan sampel?
-                Pengujian prasyarat menunjukkan <strong>14/14 fitur numerik tidak berdistribusi normal</strong> (Shapiro-Wilk
-                <em>p</em> &lt; 0,001) dan <strong>13/14 tidak homogen</strong> (Levene <em>p</em> &lt; 0,05), sehingga digunakan
-                uji non-parametrik <strong>Kruskal-Wallis</strong>, <strong>Post-Hoc Mann-Whitney U (Holm-Bonferroni)</strong>,
-                serta <strong>Chi-Square</strong> untuk variabel kategorik (<em>N</em> = 2.213).
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    st.caption(
+        "Pengujian hipotesis non-parametrik (Kruskal-Wallis, Post-Hoc Mann-Whitney U + Holm-Bonferroni, Chi-Square, dan Spearman) pada N = 2.213."
     )
 
     kw_df = get_assumption_and_kruskal(df)
@@ -98,7 +86,7 @@ def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
                 Rata-rata jeda pembelian terakhir di keempat klaster seragam di kisaran <strong>48,5–49,5 hari</strong>
                 (<em>H</em> = 0,32, <em>p</em> = 0,956). Artinya, <strong>pelanggan VIP (C1 &amp; C2) memiliki risiko
                 menjadi pasif (<em>dormant</em>) yang sama besarnya dengan pelanggan pasar massal</strong>.
-                Retensi berbasis pengingat jeda waktu wajib diterapkan pada C1 dan C2, bukan hanya C0.
+                Implikasi aksi retensi dibahas pada Tab 4.
             </div>
             """,
             unsafe_allow_html=True,

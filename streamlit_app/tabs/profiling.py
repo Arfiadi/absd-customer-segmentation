@@ -16,6 +16,7 @@ from src.visualizer import (
     create_cluster_heatmap,
     create_education_bar,
     create_income_boxplot,
+    create_product_composition_bar,
     create_spending_breakdown,
 )
 
@@ -82,21 +83,13 @@ def _render_key_stats(cluster_id: int, df: pd.DataFrame) -> None:
 
 def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
     """Merender konten Tab 2: Profil & Perilaku Segmen."""
-    st.markdown(
-        """
-        <div class="story-banner">
-            <h4>🔍 Tahap Tengah Cerita (Bagian 1) — Membedah DNA Tiap Segmen</h4>
-            <p>
-                Setelah melihat kesenjangan kontribusi pendapatan pada ringkasan awal, peta heatmap dan profil
-                interaktif di bawah ini menjelaskan <strong>mengapa</strong> perilaku belanja, saluran pilihan, dan
-                profil demografis setiap segmen berbeda.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    st.caption(
+        "Perbandingan perilaku, komposisi kategori produk, dan profil demografi antar-segmen serta bedah mendalam per klaster."
     )
 
+    st.markdown("#### Perbandingan Makro Antar-Segmen")
     st.plotly_chart(create_cluster_heatmap(df, theme_mode=theme_mode), use_container_width=True)
+    st.plotly_chart(create_product_composition_bar(df, theme_mode=theme_mode), use_container_width=True)
 
     st.markdown("---")
     st.markdown("### Pilih Segmen untuk Analisis Mendalam")

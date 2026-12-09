@@ -79,11 +79,8 @@ def _render_prediction_result(cluster_id: int, theme_mode: str) -> None:
             <h2 style="color:{c_color}; margin: 0 0 4px 0;">
                 {persona['emoji']} Hasil Prediksi: Cluster {cluster_id} — {persona['name']}
             </h2>
-            <p style="margin:0 0 10px 0; font-size:0.95rem; opacity:0.88;">
+            <p style="margin:0; font-size:0.95rem; opacity:0.88;">
                 {persona['subtitle']}
-            </p>
-            <p style="margin:0; line-height:1.6;">
-                {persona['description']}
             </p>
         </div>
         """,
@@ -93,22 +90,13 @@ def _render_prediction_result(cluster_id: int, theme_mode: str) -> None:
     st.markdown(f"<h4 style='color:{c_color};'>🎯 Rekomendasi Tindakan Prioritas</h4>", unsafe_allow_html=True)
     for action in persona["marketing_playbook"]:
         st.markdown(f"- {action}")
+    st.caption("Lihat strategi retensi & pendekatan omnichannel lengkap pada Tab 4: Rekomendasi Strategis.")
 
 
 def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
     """Merender konten Tab 5: Simulasi Prediksi Pelanggan Baru."""
-    st.markdown(
-        """
-        <div class="story-banner">
-            <h4>🤖 Implementasi Operasional — Simulasi Prediksi Segmen Pelanggan Baru</h4>
-            <p>
-                Tim pemasaran atau layanan pelanggan dapat langsung mengklasifikasikan profil pelanggan baru ke salah satu
-                dari 4 segmen menggunakan pipeline terlatih (<code>RobustScaler → PCA → KMeans</code>). Gunakan tombol
-                <strong>Muat Profil Contoh</strong> untuk simulasi cepat atau ubah angka secara manual.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    st.caption(
+        "Simulasi klasifikasi segmen pelanggan baru secara real-time menggunakan pipeline terlatih (RobustScaler → PCA → KMeans)."
     )
 
     numeric_df = df.select_dtypes(include="number")

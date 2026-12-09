@@ -10,28 +10,26 @@ Aplikasi dashboard ini dirancang mengikuti alur cerita data (**Awal → Tengah �
 
 ---
 
-## 1️⃣ Tab 1: Ringkasan Eksekutif *(Awal Cerita)*
-- **Executive Story (Big Idea) Dinamis:** Dihitung langsung dari data bersih (`32,4%` populasi C1+C2 menghasilkan `68,3%` revenue vs `45,9%` populasi C0 hanya `7,6%` revenue).
+## 1️⃣ Tab 1: Ringkasan Eksekutif *(Awal Cerita — Makro & KPI)*
 - **4 KPI Hybrid (Skala Makro + Aksi):** Total Pendapatan (`$1.34M`, `68,3%` dari C1 & C2), Pelanggan Valid (`2.213`, `32,4%` VIP), VIP Pasif >45 hr (`55,6%` / `399` VIP perlu retensi — *Leading KPI*), dan Rasio Diskon VIP (`8,3%` vs C3 `26,9%` — *Counter-Metric*), seluruhnya ringkas tanpa terpotong dan dilengkapi *tooltip* definisi.
 - **Kontrol Sorot Fokus Segmen:** Pengguna dapat menyorot *Mesin Profit (C1 & C2)*, seluruh segmen, atau klaster tunggal dengan *strategic color highlighting*.
-- **4 Visualisasi Bersih:** Horizontal Bar Populasi & Kontribusi Revenue (tanpa gridlines/axis redundan), Scatter Value vs Engagement (dengan garis rata-rata global), dan 100% Stacked Bar komposisi produk (menyorot *Wine* & *Daging*).
+- **3 Visualisasi Makro Reaktif:** Horizontal Bar Populasi & Kontribusi Revenue (tanpa gridlines/axis redundan) dan Scatter Value vs Engagement (dengan garis rata-rata global), ketiganya serentak merespons kontrol sorot segmen.
 
-## 2️⃣ Tab 2: Profil Segmen *(Tengah Cerita — Eksplorasi)*
-- **Heatmap Makro Terkelompok:** Menampilkan 18 fitur dengan label Bahasa Indonesia manusiawi yang dikelompokkan berdasarkan *Belanja*, *Kanal*, *Perilaku & Promo*, dan *Demografi*.
-- **Selector Persona Interaktif:** Kartu deskripsi lengkap dan 4 metrik perbandingan vs rata-rata global.
-- **Perilaku & Demografi:** Grouped Horizontal Bar kanal pembelian, Grouped Bar belanja per kategori, Histogram Usia berbasis persentase (`histnorm="percent"`) dengan garis median, Bar Pendidikan, serta *Income Boxplot* tersorot yang bebas dari distorsi outlier `\$666.666`.
+## 2️⃣ Tab 2: Profil Segmen *(Tengah Cerita — Perilaku, Produk & Demografi)*
+- **Perbandingan Makro Antar-Segmen:** Heatmap Makro 18 fitur berlabel Bahasa Indonesia manusiawi + 100% Stacked Bar Komposisi Kategori Produk (menyorot dominasi *Wine* & *Daging* di seluruh segmen).
+- **Selector Persona Interaktif:** Kartu deskripsi persona dan 4 metrik perbandingan vs rata-rata global (dilengkapi *tooltip* median).
+- **Perilaku & Demografi Segmen Terpilih:** Grouped Horizontal Bar kanal pembelian, Grouped Bar belanja per kategori, Histogram Usia berbasis persentase (`histnorm="percent"`) dengan garis median, Bar Pendidikan, serta *Income Boxplot* tersorot yang bebas dari distorsi outlier `\$666.666`.
 
-## 3️⃣ Tab 3: Validasi Statistik *(Tengah Cerita — Inferensia)*
+## 3️⃣ Tab 3: Validasi Statistik *(Tengah Cerita — Bukti Inferensia)*
 - **Ringkasan Uji Prasyarat:** Membuktikan bahwa `14/14` fitur numerik tidak normal (Shapiro-Wilk) dan `13/14` tidak homogen (Levene) sebagai dasar penggunaan uji non-parametrik.
 - **Peringkat Effect Size ($\varepsilon^2$) Kruskal-Wallis:** Memetakan fitur pembeda utama (`Total_Spent`, `MntMeatProducts`, `Total_Purchases`, `Income`) sekaligus menyorot temuan kritis non-signifikan pada **`Recency` ($p = 0{,}956$)**.
 - **Eksplorator Post-Hoc Pairwise:** Dropdown fitur interaktif yang menampilkan matriks 4×4 Mann-Whitney U terkoreksi Holm-Bonferroni dan boxplot komparasi distribusi.
 - **Uji Asosiasi Kategorik (Chi-Square & Cramér's V):** Dilengkapi simulasi Monte Carlo untuk sel *expected frequency* $< 5$ (`Complain`) serta catatan epistemik (*asosiasi ≠ kausalitas*).
 
-## 4️⃣ Tab 4: Rekomendasi Strategis *(Akhir Cerita — Peta Aksi)*
-- **Tiga Pilar Keputusan Manajemen:** Kartu responsif untuk *Lindungi Mesin Profit (C1 & C2)*, *Optimalkan Volume & Stok (C3)*, dan *Efisiensi Biaya Akuisisi (C0)*.
-- **Matriks Prioritas & KPI Target:** Tabel ringkas alokasi fokus dan indikator keberhasilan per segmen.
+## 4️⃣ Tab 4: Rekomendasi Strategis *(Akhir Cerita — Prioritas & Playbook)*
+- **Matriks Prioritas & KPI Target:** Tabel ringkas alokasi fokus, kanal utama, aksi kunci, dan indikator keberhasilan per segmen.
 - **Playbook Rinci per Segmen:** Strategi Pemasaran, Retensi (mencakup mitigasi *dormancy* berbasis `Recency > 45 hari` untuk C1 & C2), dan Pendekatan Omnichannel.
 
-## 5️⃣ Tab 5: Simulasi Prediksi *(Akhir Cerita — Implementasi)*
+## 5️⃣ Tab 5: Simulasi Prediksi *(Akhir Cerita — Implementasi Operasional)*
 - **Tombol Muat Profil Contoh (1-Klik):** Empat tombol preset terverifikasi untuk mengisi seluruh 21 field secara otomatis saat demo atau simulasi cepat.
-- **Real-Time Pipeline & Visual Posisi:** Menjalankan `RobustScaler → PCA → KMeans`, menampilkan kartu profil hasil prediksi, daftar rekomendasi aksi, dan grafik posisi pelanggan baru di atas sebaran 4 segmen.
+- **Real-Time Pipeline & Visual Posisi:** Menjalankan `RobustScaler → PCA → KMeans`, menampilkan ringkasan segmen hasil prediksi, daftar tindakan prioritas pemasaran, dan grafik posisi pelanggan baru di atas sebaran 4 segmen.
