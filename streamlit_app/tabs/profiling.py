@@ -67,8 +67,9 @@ def _render_key_stats(cluster_id: int, df: pd.DataFrame) -> None:
             delta = val - glob
             sign = "+" if delta >= 0 else "-"
             delta_str = f"{sign}{fmt.format(abs(delta))} vs global"
+            d_color = "off" if feature in {"Age", "Recency"} else "normal"
             with col:
-                st.metric(label=label, value=fmt.format(val), delta=delta_str)
+                st.metric(label=label, value=fmt.format(val), delta=delta_str, delta_color=d_color)
 
 
 def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:

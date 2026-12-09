@@ -171,7 +171,36 @@ def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
             },
         ]
     )
-    st.dataframe(matrix_df, use_container_width=True, hide_index=True)
+    rows_html = ""
+    for row in matrix_df.to_dict(orient="records"):
+        rows_html += (
+            "<tr>"
+            f"<td><strong>{row['Segmen']}</strong></td>"
+            f"<td>{row['Prioritas']}</td>"
+            f"<td><strong>{row['Porsi Revenue']}</strong></td>"
+            f"<td>{row['Kanal Utama']}</td>"
+            f"<td>{row['Aksi Kunci']}</td>"
+            f"<td>{row['KPI Target']}</td>"
+            "</tr>"
+        )
+    st.markdown(
+        f"""
+        <table class="priority-table">
+            <thead>
+                <tr>
+                    <th>Segmen</th>
+                    <th>Prioritas</th>
+                    <th>Porsi Revenue</th>
+                    <th>Kanal Utama</th>
+                    <th>Aksi Kunci</th>
+                    <th>KPI Target</th>
+                </tr>
+            </thead>
+            <tbody>{rows_html}</tbody>
+        </table>
+        """,
+        unsafe_allow_html=True,
+    )
 
     st.markdown("---")
     st.markdown("### 📋 Panduan Playbook Rinci per Segmen")

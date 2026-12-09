@@ -26,15 +26,35 @@ from config.settings import (
 def _apply_defaults(fig: go.Figure, theme_mode: str = "dark", **overrides) -> go.Figure:
     """Menerapkan layout default adaptif terhadap mode tema ('dark' atau 'light')."""
     theme = get_theme(theme_mode)
+    default_title = dict(
+        font=dict(family="Inter, sans-serif", color=theme["text_primary"], size=15),
+        x=0.0,
+        xanchor="left",
+    )
+    if "title" in overrides and isinstance(overrides["title"], dict):
+        overrides["title"] = {**default_title, **overrides["title"]}
+
+    default_xaxis = dict(
+        tickfont=dict(size=11, color=theme["text_secondary"]),
+        title_font=dict(size=12, color=theme["text_primary"]),
+    )
+    default_yaxis = dict(
+        tickfont=dict(size=11, color=theme["text_secondary"]),
+        title_font=dict(size=12, color=theme["text_primary"]),
+    )
+    if "xaxis" in overrides and isinstance(overrides["xaxis"], dict):
+        overrides["xaxis"] = {**default_xaxis, **overrides["xaxis"]}
+    if "yaxis" in overrides and isinstance(overrides["yaxis"], dict):
+        overrides["yaxis"] = {**default_yaxis, **overrides["yaxis"]}
+
     defaults = dict(
+        template="plotly_white" if theme_mode == "light" else "plotly_dark",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Inter, sans-serif", color=theme["text_primary"], size=12),
-        title=dict(
-            font=dict(family="Inter, sans-serif", color=theme["text_primary"], size=15),
-            x=0.0,
-            xanchor="left",
-        ),
+        title=default_title,
+        xaxis=default_xaxis,
+        yaxis=default_yaxis,
         margin=dict(l=24, r=28, t=72, b=36),
         legend=dict(
             bgcolor=theme["legend_bg"],
@@ -145,7 +165,7 @@ def create_revenue_bar(
     rev_df["Pct"] = (rev_df["Total_Spent"] / total_rev * 100).round(1)
     rev_df = rev_df.sort_values("Total_Spent", ascending=True)
 
-    c12_rev_pct = float(rev_df.loc[rev_df["Cluster"].isin([1, 2]), "Pct"].sum())
+    c12_rev_pct = float(df.loc[df["Cluster"].isin([1, 2]), "Total_Spent"].sum() / total_rev * 100)
     c12_pop_pct = float(df["Cluster"].isin([1, 2]).mean() * 100)
 
     y_labels = [f"C{cid}: {CLUSTER_PERSONAS[cid]['name']}" for cid in rev_df["Cluster"]]
@@ -226,7 +246,7 @@ def create_value_engagement_scatter(
         line_color=theme["zero_line"],
         line_width=1.5,
         annotation_text=f"Rata-rata Transaksi ({global_avg_purch:.1f}x)",
-        annotation_position="top right",
+        annotation_position="bottom right",
         annotation_font=dict(size=10, color=theme["text_muted"]),
     )
     fig.add_hline(
@@ -235,7 +255,7 @@ def create_value_engagement_scatter(
         line_color=theme["zero_line"],
         line_width=1.5,
         annotation_text=f"Rata-rata Belanja (${global_avg_spent:,.0f})",
-        annotation_position="bottom right",
+        annotation_position="top left",
         annotation_font=dict(size=10, color=theme["text_muted"]),
     )
 
@@ -299,7 +319,7 @@ def create_value_engagement_scatter(
         yaxis=dict(
             title="Rata-rata Pengeluaran ($)",
             gridcolor=theme["grid"],
-            range=[0, max_y * 1.28],
+            range=[0, max_y * 1.34],
             zeroline=True,
             zerolinecolor=theme["zero_line"],
             tickfont=dict(size=11),
@@ -395,14 +415,15 @@ def create_product_composition_bar(df: pd.DataFrame, theme_mode: str = "dark") -
         barmode="stack",
         xaxis=dict(title="Porsi Pengeluaran (%)", gridcolor=theme["grid"], range=[0, 100], tickfont=dict(size=11)),
         yaxis=dict(title="", gridcolor="rgba(0,0,0,0)", tickfont=dict(size=12)),
-        height=360,
-        margin=dict(l=24, r=24, t=96, b=46),
+        height=375,
+        margin=dict(l=24, r=24, t=76, b=78),
         legend=dict(
             orientation="h",
-            yanchor="bottom",
-            y=1.01,
-            xanchor="left",
-            x=0.0,
+            yanchor="top",
+            y=-0.22,
+            xanchor="center",
+            x=0.5,
+            traceorder="normal",
             font=dict(size=11, color=theme["text_primary"]),
             bgcolor="rgba(0,0,0,0)",
             borderwidth=0,
@@ -507,10 +528,10 @@ def create_cluster_heatmap(df: pd.DataFrame, theme_mode: str = "dark") -> go.Fig
             "<br><span style='font-size:12px;color:" + theme["text_secondary"] + "'>"
             "Warna lebih pekat menandakan nilai relatif tertinggi pada baris fitur tersebut</span>"
         ),
-        xaxis=dict(title="", side="top", tickfont=dict(size=12, color=theme["text_primary"])),
+        xaxis=dict(title="", side="bottom", tickfont=dict(size=12, color=theme["text_primary"])),
         yaxis=dict(title="", gridcolor="rgba(0,0,0,0)", tickfont=dict(size=11, color=theme["text_primary"])),
         height=560,
-        margin=dict(l=175, r=24, t=96, b=24),
+        margin=dict(l=175, r=24, t=76, b=42),
         annotations=annotations,
     )
     return fig
@@ -715,6 +736,7 @@ def create_age_distribution(df: pd.DataFrame, cluster_id: int, theme_mode: str =
         line_width=1.5,
         annotation_text=f"Median Global: {med_global:.0f} th",
         annotation_position="top left",
+        annotation_yshift=-22,
         annotation_font=dict(size=10, color=theme["text_secondary"]),
     )
     fig.add_vline(
@@ -724,6 +746,7 @@ def create_age_distribution(df: pd.DataFrame, cluster_id: int, theme_mode: str =
         line_width=2,
         annotation_text=f"Median C{cluster_id}: {med_cluster:.0f} th",
         annotation_position="top right",
+        annotation_yshift=4,
         annotation_font=dict(size=11, color=c_color),
     )
 
@@ -732,7 +755,7 @@ def create_age_distribution(df: pd.DataFrame, cluster_id: int, theme_mode: str =
         theme_mode=theme_mode,
         title=dict(text=f"Proporsi Distribusi Usia — {persona['short_name']} (Median {med_cluster:.0f} th)"),
         barmode="overlay",
-        xaxis=dict(title="Usia (Tahun)", tickfont=dict(size=11)),
+        xaxis=dict(title="Usia (Tahun) — Rentang Utama 18–85 th", range=[16, 86], tickfont=dict(size=11)),
         yaxis=dict(title="Persentase Pelanggan (%)", gridcolor=theme["grid"], tickfont=dict(size=11)),
         height=340,
         margin=dict(l=48, r=24, t=88, b=44),
@@ -961,10 +984,10 @@ def create_posthoc_matrix(posthoc_df: pd.DataFrame, feature_label: str, theme_mo
             "<br><span style='font-size:12px;color:" + theme["text_secondary"] + "'>"
             "Selisih median (Baris − Kolom) & signifikansi Holm-Bonferroni (*** p<0,001, ns = tdk sig.)</span>"
         ),
-        xaxis=dict(side="top", tickfont=dict(size=12)),
+        xaxis=dict(side="bottom", tickfont=dict(size=12)),
         yaxis=dict(autorange="reversed", tickfont=dict(size=12), gridcolor="rgba(0,0,0,0)"),
         height=350,
-        margin=dict(l=40, r=20, t=92, b=24),
+        margin=dict(l=40, r=20, t=78, b=38),
         annotations=annotations,
     )
     return fig
@@ -1060,14 +1083,14 @@ def create_predictor_position_chart(
         title=dict(text=f"Posisi Pelanggan Baru vs Populasi Segmen (Prediksi: {pred_persona['short_name']})"),
         xaxis=dict(title="Total Transaksi (x)", gridcolor=theme["grid"], tickfont=dict(size=11)),
         yaxis=dict(title="Total Pengeluaran ($)", gridcolor=theme["grid"], tickfont=dict(size=11)),
-        height=360,
-        margin=dict(l=54, r=24, t=72, b=44),
+        height=385,
+        margin=dict(l=54, r=24, t=64, b=82),
         legend=dict(
             orientation="h",
-            yanchor="bottom",
-            y=1.01,
-            xanchor="left",
-            x=0.0,
+            yanchor="top",
+            y=-0.22,
+            xanchor="center",
+            x=0.5,
             font=dict(size=11, color=theme["text_primary"]),
             bgcolor="rgba(0,0,0,0)",
             borderwidth=0,

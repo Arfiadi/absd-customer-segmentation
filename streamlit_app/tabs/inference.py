@@ -71,7 +71,7 @@ def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
     with k_cols[2]:
         top_feat = kw_df.iloc[0]
         st.metric(
-            "Pembeda Terkuat (Validasi Eksternal)",
+            "Pembeda Terkuat (Eksternal)",
             f"ε² = {top_feat['Epsilon_Sq']:.3f}",
             delta=top_feat["Label"],
             delta_color="off",

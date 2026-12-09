@@ -218,9 +218,86 @@ html, body, .stApp {
     font-weight: 500;
 }
 
-/* Radio & Buttons */
-.stRadio [role="radiogroup"] label {
+/* Radio, Buttons, Delta, Icons, Selectbox & Tab Highlight (Light/Dark parity) */
+.stRadio [role="radiogroup"] label,
+.stRadio [role="radiogroup"] label p,
+.stRadio [role="radiogroup"] label span,
+.stRadio [role="radiogroup"] label div {
     color: var(--text-primary) !important;
+}
+
+button[kind="secondary"],
+[data-testid="stBaseButton-secondary"],
+[data-testid="stNumberInputStepDown"],
+[data-testid="stNumberInputStepUp"] {
+    background-color: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
+}
+button[kind="secondary"] p,
+[data-testid="stBaseButton-secondary"] p,
+button[kind="secondary"] span,
+[data-testid="stBaseButton-secondary"] span {
+    color: var(--text-primary) !important;
+}
+button[kind="secondary"]:hover,
+[data-testid="stBaseButton-secondary"]:hover {
+    border-color: var(--accent) !important;
+}
+
+[data-testid="stMetricDelta"] {
+    color: var(--text-secondary) !important;
+}
+[data-testid="stMetricDelta"] svg,
+[data-testid="stTooltipIcon"] svg,
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-baseweb="select"] svg {
+    color: var(--text-secondary) !important;
+    fill: var(--text-secondary) !important;
+}
+[data-baseweb="select"] span,
+[data-baseweb="select"] div {
+    color: var(--text-primary) !important;
+}
+.stTabs [data-baseweb="tab-highlight"] {
+    background-color: var(--accent) !important;
+}
+
+[data-testid="stAlert"],
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] div {
+    color: var(--text-primary) !important;
+}
+
+/* Word-wrapped priority matrix table */
+.priority-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    overflow: hidden;
+}
+.priority-table th {
+    background: var(--bg-card-alt);
+    color: var(--text-primary);
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-weight: 700;
+}
+.priority-table td {
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 10px 12px;
+    color: var(--text-secondary);
+    vertical-align: top;
+    word-wrap: break-word;
+    line-height: 1.45;
+}
+.priority-table tr:last-child td {
+    border-bottom: none;
 }
 
 /* Divider */
