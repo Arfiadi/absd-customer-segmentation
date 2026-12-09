@@ -107,7 +107,7 @@ with header_cols[0]:
         f"""
         <div class="app-header">
             <h1 style="display:flex; align-items:center;">{img_tag} Customer Segmentation Analytics</h1>
-            <p>Dashboard Intelijen Pelanggan Beralur Cerita Data (Awal → Tengah → Akhir) &amp; Validasi Inferensia</p>
+            <p>Segmentasi Pelanggan, Validasi Statistik, Strategi Retensi &amp; Simulasi Prediksi (N = 2.213)</p>
         </div>
         """,
         unsafe_allow_html=True,
