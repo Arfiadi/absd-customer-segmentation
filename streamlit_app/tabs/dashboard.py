@@ -77,49 +77,51 @@ def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
         else 0.0
     )
 
+    st.markdown('<div class="kpi-no-arrow"></div>', unsafe_allow_html=True)
     kpi_cols = st.columns(4)
     with kpi_cols[0]:
         st.metric(
-            label="Kontribusi Mesin Profit (C1 & C2)",
-            value=f"{c12_rev_pct:.1f}%",
-            delta=f"${c12_rev:,.0f} dari {c12_pop_pct:.1f}% plg ({vip_n:,}/{total_customers:,})",
+            label="Total Pendapatan",
+            value=f"${total_rev / 1_000_000:.2f}M",
+            delta=f"{c12_rev_pct:.1f}% dari C1 & C2",
             delta_color="off",
             help=(
-                "Lagging KPI: Proporsi total pendapatan yang dihasilkan segmen C1 & C2 "
-                f"dari keseluruhan N={total_customers:,} pelanggan valid (${total_rev:,.0f})."
+                f"Skala Makro + Lagging KPI: Total akumulasi belanja historis ${total_rev:,.0f}; "
+                f"segmen C1 & C2 menyumbang ${c12_rev:,.0f} ({c12_rev_pct:.1f}%)."
             ),
         )
     with kpi_cols[1]:
         st.metric(
-            label="Rasio Belanja VIP vs C0",
-            value=f"{value_ratio:.1f}×",
-            delta=f"VIP ${vip_avg_spent:,.0f} vs C0 ${c0_avg_spent:,.0f} (Med. ${global_med_spent:,.0f})",
+            label="Pelanggan Valid",
+            value=f"{total_customers:,}",
+            delta=f"{c12_pop_pct:.1f}% VIP ({vip_n:,} plg)",
             delta_color="off",
             help=(
-                "Actionable Ratio: Perbandingan rata-rata belanja segmen VIP (C1+C2) terhadap "
-                "segmen mass-market (C0). Median global ditampilkan karena distribusi belanja miring (skewed)."
+                "Skala Populasi: Jumlah pelanggan bersih setelah menghapus 24 data kosong dan 3 outlier ekstrem; "
+                f"{vip_n:,} pelanggan masuk segmen VIP (C1 & C2)."
             ),
         )
     with kpi_cols[2]:
         st.metric(
-            label="Risiko VIP Pasif (Recency > 45 hr)",
+            label="VIP Pasif (>45 hr)",
             value=f"{vip_dormant_pct:.1f}%",
-            delta=f"{vip_dormant_n:,} dari {vip_n:,} VIP perlu re-engagement",
+            delta=f"{vip_dormant_n:,} VIP perlu retensi",
             delta_color="off",
             help=(
-                "Leading KPI: Persentase pelanggan VIP (C1+C2) yang belum bertransaksi lebih dari 45 hari — "
-                "indikator dini untuk memicu kampanye retensi proaktif."
+                "Leading KPI: Proporsi pelanggan VIP (C1 & C2) yang belum bertransaksi lebih dari 45 hari — "
+                "indikator dini untuk pemicu kampanye re-engagement."
             ),
         )
     with kpi_cols[3]:
         st.metric(
-            label="Rasio Diskon VIP (Counter-Metric)",
+            label="Rasio Diskon VIP",
             value=f"{vip_deals_pct:.1f}%",
-            delta=f"Jauh di bawah C3 ({c3_deals_pct:.1f}%) — margin terjaga",
+            delta=f"vs C3 {c3_deals_pct:.1f}% (hemat)",
             delta_color="off",
             help=(
-                "Counter-Metric (Goodhart's Law): Rasio transaksi diskon terhadap total transaksi pada segmen VIP "
-                "(C1+C2) untuk menjaga agar promosi tidak menggerus margin."
+                "Counter-Metric: Rasio transaksi diskon terhadap total transaksi pada segmen VIP (C1 & C2), "
+                f"jauh lebih rendah dari C3 ({c3_deals_pct:.1f}%) sehingga margin terjaga "
+                f"(rasio belanja VIP vs C0 = {value_ratio:.1f}×; median global = ${global_med_spent:,.0f})."
             ),
         )
 

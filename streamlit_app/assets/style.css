@@ -270,6 +270,11 @@ button[kind="secondary"]:hover,
     color: var(--text-primary) !important;
 }
 
+/* Sembunyikan panah bawaan st.metric pada baris KPI netral Tab 1 */
+[data-testid="stElementContainer"]:has(.kpi-no-arrow) + [data-testid="stHorizontalBlock"] [data-testid="stMetricDelta"] svg {
+    display: none !important;
+}
+
 /* Word-wrapped priority matrix table */
 .priority-table {
     width: 100%;

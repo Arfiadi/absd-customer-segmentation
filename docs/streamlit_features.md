@@ -12,7 +12,7 @@ Aplikasi dashboard ini dirancang mengikuti alur cerita data (**Awal → Tengah �
 
 ## 1️⃣ Tab 1: Ringkasan Eksekutif *(Awal Cerita)*
 - **Executive Story (Big Idea) Dinamis:** Dihitung langsung dari data bersih (`32,4%` populasi C1+C2 menghasilkan `68,3%` revenue vs `45,9%` populasi C0 hanya `7,6%` revenue).
-- **4 KPI Terstruktur (Lagging, Ratio, Leading Risk, & Counter-Metric):** Kontribusi Mesin Profit C1 & C2 (`68,3%` dari `32,4%` pelanggan), Rasio Belanja VIP vs C0 (`12,7×`, dilengkapi median global `\$397`), Risiko VIP Pasif `Recency > 45 hari` (`55,6%` / `399` VIP), serta Rasio Diskon VIP (`8,3%` vs C3 `26,9%`) — seluruhnya dilengkapi konteks pembanding dan *tooltip* definisi.
+- **4 KPI Hybrid (Skala Makro + Aksi):** Total Pendapatan (`$1.34M`, `68,3%` dari C1 & C2), Pelanggan Valid (`2.213`, `32,4%` VIP), VIP Pasif >45 hr (`55,6%` / `399` VIP perlu retensi — *Leading KPI*), dan Rasio Diskon VIP (`8,3%` vs C3 `26,9%` — *Counter-Metric*), seluruhnya ringkas tanpa terpotong dan dilengkapi *tooltip* definisi.
 - **Kontrol Sorot Fokus Segmen:** Pengguna dapat menyorot *Mesin Profit (C1 & C2)*, seluruh segmen, atau klaster tunggal dengan *strategic color highlighting*.
 - **4 Visualisasi Bersih:** Horizontal Bar Populasi & Kontribusi Revenue (tanpa gridlines/axis redundan), Scatter Value vs Engagement (dengan garis rata-rata global), dan 100% Stacked Bar komposisi produk (menyorot *Wine* & *Daging*).
 
