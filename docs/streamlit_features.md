@@ -1,6 +1,8 @@
 # 📊 Panduan Fitur Aplikasi Streamlit: Customer Segmentation Analytics (Versi UAS)
 
-Aplikasi dashboard ini dirancang mengikuti alur cerita data (**Awal → Tengah → Akhir**) dan memenuhi prinsip desain **Affordances, Accessibility, Aesthetics, dan Acceptance** (Sub-CPMK.4 & Sub-CPMK.5).
+Aplikasi dashboard ini dirancang berorientasi keputusan bisnis dan operasional dalam **4 tab utama**, memenuhi prinsip desain **Affordances, Accessibility, Aesthetics, dan Acceptance** (Sub-CPMK.4 & Sub-CPMK.5).
+
+> **Catatan Desain:** Validasi statistik inferensia lengkap (`streamlit_app/src/statistics.py` dan `docs/uas/run_inferential_analysis.py`) dipresentasikan di Laporan UAS dan dek PPT agar antarmuka dashboard tetap ringkas bagi pengguna bisnis.
 
 ---
 
@@ -20,16 +22,10 @@ Aplikasi dashboard ini dirancang mengikuti alur cerita data (**Awal → Tengah �
 - **Selector Persona Interaktif:** Kartu deskripsi persona dan 4 metrik perbandingan vs rata-rata global (dilengkapi *tooltip* median).
 - **Perilaku & Demografi Segmen Terpilih:** Grouped Horizontal Bar kanal pembelian, Grouped Bar belanja per kategori, Histogram Usia berbasis persentase (`histnorm="percent"`) dengan garis median, Bar Pendidikan, serta *Income Boxplot* tersorot yang bebas dari distorsi outlier `\$666.666`.
 
-## 3️⃣ Tab 3: Validasi Statistik *(Tengah Cerita — Bukti Inferensia)*
-- **Ringkasan Uji Prasyarat:** Membuktikan bahwa `14/14` fitur numerik tidak normal (Shapiro-Wilk) dan `13/14` tidak homogen (Levene) sebagai dasar penggunaan uji non-parametrik.
-- **Peringkat Effect Size ($\varepsilon^2$) Kruskal-Wallis:** Memetakan fitur pembeda utama (`Total_Spent`, `MntMeatProducts`, `Total_Purchases`, `Income`) sekaligus menyorot temuan kritis non-signifikan pada **`Recency` ($p = 0{,}956$)**.
-- **Eksplorator Post-Hoc Pairwise:** Dropdown fitur interaktif yang menampilkan matriks 4×4 Mann-Whitney U terkoreksi Holm-Bonferroni dan boxplot komparasi distribusi.
-- **Uji Asosiasi Kategorik (Chi-Square & Cramér's V):** Dilengkapi simulasi Monte Carlo untuk sel *expected frequency* $< 5$ (`Complain`) serta catatan epistemik (*asosiasi ≠ kausalitas*).
-
-## 4️⃣ Tab 4: Rekomendasi Strategis *(Akhir Cerita — Prioritas & Playbook)*
+## 3️⃣ Tab 3: Rekomendasi Strategis *(Akhir Cerita — Prioritas & Playbook)*
 - **Matriks Prioritas & KPI Target:** Tabel ringkas alokasi fokus, kanal utama, aksi kunci, dan indikator keberhasilan per segmen.
 - **Playbook Rinci per Segmen:** Strategi Pemasaran, Retensi (mencakup mitigasi *dormancy* berbasis `Recency > 45 hari` untuk C1 & C2), dan Pendekatan Omnichannel.
 
-## 5️⃣ Tab 5: Simulasi Prediksi *(Akhir Cerita — Implementasi Operasional)*
+## 4️⃣ Tab 4: Simulasi Prediksi *(Akhir Cerita — Implementasi Operasional)*
 - **Tombol Muat Profil Contoh (1-Klik):** Empat tombol preset terverifikasi untuk mengisi seluruh 21 field secara otomatis saat demo atau simulasi cepat.
 - **Real-Time Pipeline & Visual Posisi:** Menjalankan `RobustScaler → PCA → KMeans`, menampilkan ringkasan segmen hasil prediksi, daftar tindakan prioritas pemasaran, dan grafik posisi pelanggan baru di atas sebaran 4 segmen.

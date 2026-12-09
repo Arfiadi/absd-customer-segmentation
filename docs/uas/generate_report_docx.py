@@ -343,13 +343,13 @@ def build_docx() -> str:
         ],
         [
             "Aesthetics",
-            "Margin atas grafik tidak sejajar (t=50/70/80); heatmap 18 baris sesak; kartu strategi height tetap 260px; beberapa grafik Tab 2 terlewat dari evaluasi Tugas 2.",
-            "Tinggi & margin per baris diseragamkan; heatmap dikelompokkan tematik (height=560); kartu strategi responsif (min-height); seluruh 5 tab diaudit lengkap.",
+            "Margin atas grafik tidak sejajar (t=50/70/80); heatmap 18 baris sesak; kartu strategi height tetap 260px; banner teks panjang & tumpang-tindih konten antar-tab.",
+            "Tinggi & margin per baris diseragamkan; heatmap dikelompokkan tematik (height=560); kartu strategi responsif; struktur dirampingkan menjadi 4 tab non-tumpang-tindih.",
         ],
         [
             "Acceptance",
-            "Klaim banner Tugas 2 keliru menulis '>80%' revenue (aktual: 68,27%); data_loader.py meloloskan 3 outlier ekstrem ($666.666 & usia >114); KPI awal hanya statistik deskriptif tanpa leading/counter-metric; belum ada uji inferensia; input predictor manual 21 field.",
-            "Narasi banner dihitung dinamis (N = 2.213); parity filter outlier notebook; upgrade 4 KPI Hybrid Tab 1 (Total Pendapatan $1.34M / 68,3% C1-C2, Pelanggan Valid 2.213, Leading Risk VIP Pasif 55,6%, Counter-Metric Diskon VIP 8,3%); Tab 3 Validasi Statistik; 4 Preset 1-klik.",
+            "Klaim banner Tugas 2 keliru menulis '>80%' revenue (aktual: 68,27%); data_loader.py meloloskan 3 outlier ekstrem ($666.666 & usia >114); KPI awal hanya statistik deskriptif tanpa leading/counter-metric; input predictor manual 21 field.",
+            "Angka dihitung dinamis (N = 2.213); parity filter outlier notebook; upgrade 4 KPI Hybrid Tab 1 (Total Pendapatan $1.34M / 68,3% C1-C2, Pelanggan Valid 2.213, Leading Risk VIP Pasif 55,6%, Counter-Metric Diskon VIP 8,3%); uji inferensia dipisah ke Laporan/PPT agar dashboard fokus bisnis; 4 Preset 1-klik.",
         ],
     ]
     _add_styled_table(doc, ["Prinsip Desain", "Evaluasi Dashboard Penugasan 2 (Before)", "Perbaikan Versi UAS (After)"], eval_rows)
@@ -358,8 +358,8 @@ def build_docx() -> str:
     _add_figure(doc, "fig4_income_spent_boxplot.png", "Gambar 5. Distribusi Pendapatan dan Total Pengeluaran setelah pembersihan outlier ekstrem $666.666.")
     _add_callout(
         doc,
-        "[SLOT SCREENSHOT LIVE DASHBOARD UAS — TAB 1 HINGGA TAB 5]",
-        "Tempelkan tangkapan layar aplikasi Streamlit final (Mode Gelap / Mode Terang) untuk Tab 1 (Ringkasan Eksekutif), Tab 2 (Profil Segmen), Tab 3 (Validasi Statistik), Tab 4 (Rekomendasi Strategis), dan Tab 5 (Simulasi Prediksi) sebelum mengonversi laporan ke PDF.",
+        "[SLOT SCREENSHOT LIVE DASHBOARD UAS — TAB 1 HINGGA TAB 4]",
+        "Tempelkan tangkapan layar aplikasi Streamlit final (Mode Gelap / Mode Terang) untuk Tab 1 (Ringkasan Eksekutif), Tab 2 (Profil Segmen), Tab 3 (Rekomendasi Strategis), dan Tab 4 (Simulasi Prediksi) sebelum mengonversi laporan ke PDF.",
         fill_hex="F8FAFC",
     )
 

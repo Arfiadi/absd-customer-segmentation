@@ -4,19 +4,20 @@
 
 - **🌐 Versi Awal (v1 — `main`):** [https://absd-customer-seg.streamlit.app/](https://absd-customer-seg.streamlit.app/)
 - **🌐 Versi Penugasan 2 (v2 — `feat/storytelling-with-data-refactor`):** [https://customer-seg-after.streamlit.app/](https://customer-seg-after.streamlit.app/)
-- **🚀 Versi UAS Final (v3 — `feat/uas-final-refactor`):** Arsitektur 5-Tab Beralur Cerita (*Awal → Tengah → Akhir*) + Dual-Theme WCAG AA + Validasi Statistik Inferensia.
+- **🚀 Versi UAS Final (v3 — `feat/uas-final-refactor`):** Arsitektur 4-Tab Bisnis & Operasional + 4 KPI Hybrid + Dual-Theme WCAG AA (dengan bukti uji inferensia lengkap di `docs/uas/`).
 
 Proyek ini adalah implementasi *end-to-end* segmentasi pelanggan menggunakan **K-Means Clustering (K = 4)** yang dioptimasi dengan **Robust Scaling** dan **Principal Component Analysis (PCA)** pada 21 fitur perilaku dan demografi (`N = 2.213` pelanggan valid setelah pembersihan data kosong dan 3 outlier ekstrem).
 
-## ✨ Arsitektur 5 Tab Dashboard (Alur Cerita Data)
+## ✨ Arsitektur 4 Tab Dashboard (Berorientasi Keputusan Bisnis)
 
-Aplikasi Streamlit (`streamlit_app/app.py`) dilengkapi **Dual-Theme Toggle (Mode Gelap & Mode Terang WCAG AA)** dengan palet ramah buta warna (*colorblind-safe*) serta terbagi ke dalam 5 tab progresif:
+Aplikasi Streamlit (`streamlit_app/app.py`) dilengkapi **Dual-Theme Toggle (Mode Gelap & Mode Terang WCAG AA)** dengan palet ramah buta warna (*colorblind-safe*) serta terbagi ke dalam 4 tab non-tumpang-tindih:
 
-1. **Tab 1 — Ringkasan Eksekutif (*Awal Cerita*):** Banner *Big Idea* yang dihitung dinamis dari data (`32,4%` pelanggan C1+C2 menyumbang `68,3%` total revenue), KPI makro, kontrol *Sorot Fokus Segmen*, serta visualisasi populasi, revenue, Value vs Engagement, dan komposisi produk.
-2. **Tab 2 — Profil Segmen (*Tengah Cerita 1*):** Matriks heatmap berlabel manusiawi dan terkelompok, kartu persona interaktif, perbandingan perilaku & produk vs rata-rata global, histogram usia berbasis persentase, serta *Income Boxplot* bebas outlier ekstrem.
-3. **Tab 3 — Validasi Statistik (*Tengah Cerita 2 — Inferensia*):** Uji prasyarat (Shapiro-Wilk & Levene), peringkat *effect size* ($\varepsilon^2$) Kruskal-Wallis, sorotan temuan non-signifikan pada `Recency` ($p = 0{,}956$), eksplorator Post-Hoc Mann-Whitney U (Holm-Bonferroni), uji asosiasi Chi-Square + Cramér's V, dan korelasi Spearman.
-4. **Tab 4 — Rekomendasi Strategis (*Akhir Cerita 1*):** Tiga pilar keputusan manajemen, matriks prioritas & KPI target, serta *playbook* pemasaran, retensi (termasuk mitigasi *dormancy* merata pada C1 & C2), dan omnichannel.
-5. **Tab 5 — Simulasi Prediksi (*Akhir Cerita 2*):** Formulir inferensi *real-time* (`RobustScaler → PCA → KMeans`), dilengkapi 4 tombol **Muat Profil Contoh (1-Klik)** serta grafik posisi pelanggan baru di atas sebaran 4 segmen.
+1. **Tab 1 — Ringkasan Eksekutif *(Makro & KPI)*:** 4 KPI Hybrid (Total Pendapatan `\$1.34M` / `68,3%` C1+C2, Pelanggan Valid `2.213`, *Leading Risk* VIP Pasif `55,6%`, *Counter-Metric* Rasio Diskon VIP `8,3%`), kontrol *Sorot Fokus Segmen*, serta 3 visualisasi makro reaktif (populasi, revenue, Value vs Engagement).
+2. **Tab 2 — Profil Segmen *(Perilaku, Produk & Demografi)*:** Perbandingan makro antar-segmen (Heatmap 18 fitur berlabel manusiawi + 100% Stacked Bar komposisi kategori produk) serta *drill-down* per segmen (kartu persona, 4 metrik vs global, behavioral & spending bar, histogram usia persentase, *Income Boxplot* bebas outlier ekstrem).
+3. **Tab 3 — Rekomendasi Strategis *(Prioritas & Playbook)*:** Matriks prioritas & KPI target, serta *playbook* pemasaran, retensi (termasuk mitigasi *dormancy* merata pada C1 & C2), dan omnichannel per segmen.
+4. **Tab 4 — Simulasi Prediksi *(Implementasi Operasional)*:** Formulir inferensi *real-time* (`RobustScaler → PCA → KMeans`), dilengkapi 4 tombol **Muat Profil Contoh (1-Klik)** serta grafik posisi pelanggan baru di atas sebaran 4 segmen.
+
+> **Analisis Inferensia Lengkap:** Seluruh pengujian statistik (Shapiro-Wilk, Levene, Kruskal-Wallis $\varepsilon^2$, Post-Hoc Mann-Whitney U + Holm-Bonferroni, Chi-Square + Cramér's V, dan Spearman) tersedia pada skrip & laporan di [`docs/uas/`](docs/uas/) agar dashboard tetap berfokus pada keputusan bisnis.
 
 ## 📂 Struktur Direktori Proyek
 
@@ -36,7 +37,7 @@ absd-customer-segmentation/
     ├── data/                   # Dataset untuk aplikasi
     ├── models/                 # Artefak .pkl (robust_scaler, pca_model, kmeans_champion)
     ├── src/                    # Backend: data_loader, inference, statistics, visualizer
-    └── tabs/                   # Frontend 5 tab: dashboard, profiling, inference, recommendations, predictor
+    └── tabs/                   # Frontend 4 tab utama: dashboard, profiling, recommendations, predictor
 ```
 
 ## 🛠️ Instalasi & Cara Menjalankan Aplikasi Lokal

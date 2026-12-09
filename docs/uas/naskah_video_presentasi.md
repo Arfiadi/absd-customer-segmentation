@@ -22,7 +22,7 @@
 | `00:00 – 00:45` | **Slide 1–2** | Pembukaan & *The Big Idea* (Awal Cerita) | Sub-CPMK.5 (Konteks & Hook) |
 | `00:45 – 02:15` | **Slide 3–4** | Data (`N = 2.213`) & Evaluasi Penugasan 2 → UAS | Sub-CPMK.4 (4 Prinsip Desain) |
 | `02:15 – 03:45` | **Slide 5–6** | Bukti Inferensia (`ε²`, `Recency`, Paradoks Web/Diskon) | Sub-CPMK.5 (Analisis Inferensia) |
-| `03:45 – 07:40` | **Slide 7 → Browser Live** | **Live Demo 5 Tab Dashboard** (Toggle Tema, Heatmap, Post-Hoc, Rekomendasi, Preset Prediktor) | Sub-CPMK.4 & Sub-CPMK.5 |
+| `03:45 – 07:40` | **Slide 7 → Browser Live** | **Live Demo 4 Tab Dashboard** (Toggle Tema, 4 KPI Hybrid, Heatmap & Produk, Playbook, Preset Prediktor) | Sub-CPMK.4 & Sub-CPMK.5 |
 | `07:40 – 08:30` | **Slide 8–9** | Rangkuman Peta Aksi & Penutup | Sub-CPMK.5 (Akhir Cerita) |
 
 ---
@@ -63,28 +63,24 @@
 
 ### [03:45 – 07:40] LIVE DEMO DASHBOARD STREAMLIT (Slide 7 → Browser)
 > *(Tampilkan Slide 7 sekilas sebagai jembatan, lalu alihkan tampilan ke Browser Streamlit)*
-> "Sekarang mari kita lihat implementasi langsungnya pada dashboard 5 tab yang disusun mengikuti alur cerita **Awal, Tengah, dan Akhir**."
+> "Setelah melihat bukti statistik pada Slide 5 dan 6, mari kita lihat implementasi langsungnya pada dashboard bisnis 4 tab yang sengaja dirancang ringkas, bebas clutter akademis, dan fokus pada pengambilan keputusan."
 
-- **`[03:55 – 04:45]` Tab 1 — Ringkasan Eksekutif (Awal Cerita):**
-  > "Di bagian atas kanan tersedia **Dual-Theme Toggle**. Saat saya klik **Mode Terang**, seluruh permukaan aplikasi dan grafik Plotly langsung menyesuaikan dengan kontras WCAG AA yang bersih untuk keperluan laporan cetak; lalu kita kembalikan ke **Mode Gelap** untuk tampilan layar."
+- **`[03:55 – 04:55]` Tab 1 — Ringkasan Eksekutif (Makro & KPI):**
+  > "Di bagian atas kanan tersedia **Dual-Theme Toggle**. Saat saya klik **Mode Terang**, seluruh permukaan aplikasi dan grafik Plotly langsung menyesuaikan dengan kontras WCAG AA yang bersih; lalu kita kembalikan ke **Mode Gelap**."
   > *(Klik Mode Terang sebentar, tunggu 2 detik, lalu kembalikan ke Mode Gelap)*
-  > "Banner *Big Idea* di atas kini otomatis menghitung angka aktual `32,4%` pelanggan menyumbang `68,3%` pendapatan. Di bawahnya ada kontrol **Sorot Fokus Segmen** — secara bawaan menyorot C1 & C2 dan meredupkan C0 serta C3 agar perhatian audiens tidak terpecah. Grafik komposisi produk di kanan bawah juga langsung menyorot bahwa **Wine dan Daging** mendominasi 70% hingga 85% belanja di semua segmen."
+  > "Di bawahnya ada **4 KPI Hybrid**: Total Pendapatan `\$1.34M` dengan `68,3%` berasal dari C1 & C2, `2.213` pelanggan valid, indikator risiko dini `55,6%` VIP pasif lebih dari 45 hari, dan *counter-metric* Rasio Diskon VIP hanya `8,3%`. Di bawahnya tersedia kontrol **Sorot Fokus Segmen** yang mengendalikan ketiga grafik makro — populasi, revenue, dan Value vs Engagement — secara serentak."
 
-- **`[04:45 – 05:35]` Tab 2 — Profil Segmen (Tengah Cerita 1):**
+- **`[04:55 – 06:00]` Tab 2 — Profil Segmen (Perilaku, Produk & Demografi):**
   > *(Klik Tab 2)*
-  > "Masuk ke bagian tengah cerita untuk membedah karakteristik tiap segmen. Heatmap makro di atas kini menggunakan label Bahasa Indonesia yang manusiawi dan dikelompokkan per tema. Jika kita pilih **Cluster 2: Absolute Sultans**, seluruh grafik di bawah otomatis menyesuaikan — lihat histogram usia yang kini memakai proporsi persentase dengan garis median, serta *Income Boxplot* di paling bawah yang kini tampil utuh dan proporsional karena anomali `\$666.666` sudah dibersihkan."
+  > "Masuk ke Tab 2 untuk membedah profil tiap segmen. Di bagian atas ada **Heatmap Makro** berlabel Bahasa Indonesia dan grafik **Komposisi Kategori Produk** yang menyorot dominasi *Wine* dan *Daging* (70%–85%) di semua klaster. Jika kita pilih **Cluster 2: Absolute Sultans**, seluruh grafik detail di bawah otomatis menyesuaikan — lihat histogram usia berbasis persentase dengan garis median, serta *Income Boxplot* di paling bawah yang kini tampil proporsional karena anomali `\$666.666` sudah dibersihkan."
 
-- **`[05:35 – 06:25]` Tab 3 — Validasi Statistik (Tengah Cerita 2):**
+- **`[06:00 – 06:45]` Tab 3 — Rekomendasi Strategis (Prioritas & Playbook):**
   > *(Klik Tab 3)*
-  > "Tab ketiga menyajikan pembuktian statistik secara ringkas dan visual. Selain peringkat $\varepsilon^2$ yang menyorot temuan `Recency` tidak signifikan, tersedia **Eksplorator Uji Lanjutan (Post-Hoc Mann-Whitney U + Holm-Bonferroni)**. Jika kita pilih `Total Pengeluaran` atau `Transaksi Diskon/Deals`, matriks di kiri dan boxplot di kanan langsung memperlihatkan pasangan klaster mana saja yang berbeda signifikan. Di bagian bawah juga terdapat tabel uji Chi-Square kategorik beserta catatan metodologisnya."
+  > "Masuk ke Tab 3 untuk peta aksi bisnis. Di sini tersaji **Matriks Prioritas Alokasi Fokus** lengkap dengan kanal utama dan KPI target per segmen, diikuti *playbook* pemasaran, retensi — termasuk pemicu *re-engagement* saat `Recency` VIP melewati 45 hari — serta pendekatan omnichannel."
 
-- **`[06:25 – 06:55]` Tab 4 — Rekomendasi Strategis (Akhir Cerita 1):**
+- **`[06:45 – 07:40]` Tab 4 — Simulasi Prediksi (Implementasi Operasional):**
   > *(Klik Tab 4)*
-  > "Di tahap akhir cerita, seluruh temuan diterjemahkan menjadi tiga pilar keputusan manajemen: melindungi margin C1 & C2 sekaligus memicu *re-engagement* jika `Recency` melewati 45 hari, mengoptimalkan perputaran stok lewat kupon terarah di C3, dan memangkas biaya iklan mahal di C0. Semuanya dirangkum dalam matriks prioritas beserta KPI targetnya."
-
-- **`[06:55 – 07:40]` Tab 5 — Simulasi Prediksi (Akhir Cerita 2):**
-  > *(Klik Tab 5)*
-  > "Terakhir, agar analisis ini dapat langsung dipakai tim operasional, tersedia fitur **Simulasi Prediksi**. Dengan tombol **Muat Profil Contoh**, saya cukup klik satu kali — misalnya **Profil C2: Sultan** — lalu tekan **Prediksi Segmen Pelanggan**. Pipeline `RobustScaler → PCA → KMeans` langsung mengklasifikasikan pelanggan tersebut ke **Cluster 2: Absolute Sultans**, memetakan posisinya dengan ikon bintang di atas sebaran populasi, dan mencetak rencana tindakan prioritasnya."
+  > "Terakhir, agar model dapat langsung dipakai tim operasional, tersedia fitur **Simulasi Prediksi**. Dengan tombol **Muat Profil Contoh**, saya cukup klik satu kali — misalnya **Profil C2: Sultan** — lalu tekan **Prediksi Segmen Pelanggan**. Pipeline `RobustScaler → PCA → KMeans` langsung mengklasifikasikan pelanggan tersebut ke **Cluster 2: Absolute Sultans**, memetakan posisinya dengan ikon bintang di atas sebaran populasi, dan menampilkan tindakan prioritas pemasarannya."
 
 ---
 

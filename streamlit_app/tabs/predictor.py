@@ -1,5 +1,5 @@
 """
-predictor.py — Tab 5: Simulasi Prediksi Pelanggan Baru (AKHIR CERITA — IMPLEMENTASI).
+predictor.py — Tab 4: Simulasi Prediksi Pelanggan Baru (AKHIR CERITA — IMPLEMENTASI).
 
 Menyediakan tombol 1-klik Muat Profil Contoh (4 persona terverifikasi) untuk
 mempercepat demonstrasi operasional, menjalankan pipeline RobustScaler -> PCA -> KMeans,
@@ -90,11 +90,11 @@ def _render_prediction_result(cluster_id: int, theme_mode: str) -> None:
     st.markdown(f"<h4 style='color:{c_color};'>🎯 Rekomendasi Tindakan Prioritas</h4>", unsafe_allow_html=True)
     for action in persona["marketing_playbook"]:
         st.markdown(f"- {action}")
-    st.caption("Lihat strategi retensi & pendekatan omnichannel lengkap pada Tab 4: Rekomendasi Strategis.")
+    st.caption("Lihat strategi retensi & pendekatan omnichannel lengkap pada Tab 3: Rekomendasi Strategis.")
 
 
 def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
-    """Merender konten Tab 5: Simulasi Prediksi Pelanggan Baru."""
+    """Merender konten Tab 4: Simulasi Prediksi Pelanggan Baru."""
     st.caption(
         "Simulasi klasifikasi segmen pelanggan baru secara real-time menggunakan pipeline terlatih (RobustScaler → PCA → KMeans)."
     )

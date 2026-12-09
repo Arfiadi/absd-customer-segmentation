@@ -3,7 +3,7 @@ app.py — Titik masuk utama aplikasi Customer Segmentation Analytics (Versi UAS
 
 Mengkonfigurasi halaman Streamlit, mengelola Dual-Theme (Mode Gelap / Terang WCAG AA),
 memeriksa artefak ML & ringkasan pembersihan data (N = 2.213), dan mengorkestrasikan
-5 tab beralur cerita data (Awal -> Tengah -> Akhir).
+4 tab bisnis & operasional (Ringkasan Eksekutif → Profil Segmen → Rekomendasi → Prediksi).
 """
 
 import base64
@@ -24,7 +24,7 @@ from config.settings import (
     get_theme,
 )
 from src.data_loader import get_data_cleaning_summary, load_customer_data
-from tabs import dashboard, inference, predictor, profiling, recommendations
+from tabs import dashboard, predictor, profiling, recommendations
 
 # ---------------------------------------------------------------------------
 # Page Configuration
@@ -107,7 +107,7 @@ with header_cols[0]:
         f"""
         <div class="app-header">
             <h1 style="display:flex; align-items:center;">{img_tag} Customer Segmentation Analytics</h1>
-            <p>Segmentasi Pelanggan, Validasi Statistik, Strategi Retensi &amp; Simulasi Prediksi (N = 2.213)</p>
+            <p>Segmentasi Pelanggan, Profil Perilaku, Strategi Retensi &amp; Simulasi Prediksi (N = 2.213)</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -179,14 +179,13 @@ if "Cluster" not in df.columns:
     st.stop()
 
 # ---------------------------------------------------------------------------
-# 5-Tab Storytelling Orchestration (Awal -> Tengah -> Akhir)
+# 4-Tab Business & Operational Orchestration
 # ---------------------------------------------------------------------------
-tab1, tab2, tab3, tab4, tab5 = st.tabs([
+tab1, tab2, tab3, tab4 = st.tabs([
     "1. Ringkasan Eksekutif",
     "2. Profil Segmen",
-    "3. Validasi Statistik",
-    "4. Rekomendasi Strategis",
-    "5. Simulasi Prediksi",
+    "3. Rekomendasi Strategis",
+    "4. Simulasi Prediksi",
 ])
 
 with tab1:
@@ -196,10 +195,7 @@ with tab2:
     profiling.render(df, theme_mode=theme_mode)
 
 with tab3:
-    inference.render(df, theme_mode=theme_mode)
-
-with tab4:
     recommendations.render(df, theme_mode=theme_mode)
 
-with tab5:
+with tab4:
     predictor.render(df, theme_mode=theme_mode)

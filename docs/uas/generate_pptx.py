@@ -214,7 +214,7 @@ def build_pptx() -> str:
         "1. Acceptance (Kredibilitas) — Koreksi Cacat Kritis",
         "• Banner Penugasan 2 keliru menulis '>80%' revenue (aktual: 68,27%). Kini dihitung dinamis dari data.\n"
         "• Filter outlier disamakan (N = 2.213) sehingga boxplot bebas anomali $666.666.\n"
-        "• Ditambahkan Tab 3 Validasi Statistik + 4 Preset Profil pada Live Predictor.",
+        "• KPI Tab 1 di-upgrade ke 4 KPI Hybrid (Skala + Leading Risk + Counter-Metric); uji inferensia dipisah ke Laporan/PPT agar dashboard fokus pada keputusan bisnis; ditambah 4 Preset Profil pada Live Predictor.",
         ORANGE,
     )
     _add_card(
@@ -238,7 +238,7 @@ def build_pptx() -> str:
         "4. Aesthetics (Harmoni & Kelengkapan)",
         "• Tinggi dan margin antar grafik dalam satu baris diseragamkan.\n"
         "• Heatmap dikelompokkan tematik agar mudah dipindai.\n"
-        "• Kartu strategi memakai layout responsif tanpa pemotongan teks; seluruh 5 tab diaudit penuh.",
+        "• Kartu strategi memakai layout responsif tanpa pemotongan teks; arsitektur dirampingkan menjadi 4 tab tanpa tumpang-tindih.",
         AMBER,
     )
     _add_footer(s4, 4)
@@ -279,7 +279,7 @@ def build_pptx() -> str:
     # --- SLIDE 7: CUE LIVE DEMO ---
     s7 = prs.slides.add_slide(blank)
     _set_bg(s7, NAVY)
-    _add_header(s7, "Bagian 5 — Demonstrasi Langsung (~4 Menit)", "Live Demo Dashboard Interaktif 5 Tab (Streamlit)", "")
+    _add_header(s7, "Bagian 5 — Demonstrasi Langsung (~4 Menit)", "Live Demo Dashboard Interaktif 4 Tab (Streamlit)", "")
     for t in s7.shapes:
         if t.has_text_frame:
             for p in t.text_frame.paragraphs:
@@ -290,17 +290,17 @@ def build_pptx() -> str:
                         r.font.color.rgb = RGBColor(203, 213, 225)
 
     demo_steps = [
-        ("Tab 1: Ringkasan Eksekutif (Awal)", "Tunjukkan Dual-Theme Toggle (Terang ↔ Gelap), banner Big Idea dinamis (68,3% / 32,4%), dan radio Sorot Fokus Segmen.", TEAL),
-        ("Tab 2: Profil Segmen (Tengah 1)", "Heatmap berlabel Indonesia, pilih C2 Sultan → tunjukkan histogram usia persentase & Income Boxplot bebas outlier.", BLUE),
-        ("Tab 3: Validasi Statistik (Tengah 2)", "Peringkat ε², temuan Recency, serta eksplorator interaktif Post-Hoc Mann-Whitney U (Holm-Bonferroni).", AMBER),
-        ("Tab 4 & 5: Aksi & Simulasi Prediksi (Akhir)", "Matriks prioritas + mitigasi dormancy C1/C2, lalu uji 1-klik Preset C2 Sultan pada Live Predictor.", ORANGE),
+        ("Tab 1: Ringkasan Eksekutif (Makro & KPI)", "Tunjukkan Dual-Theme Toggle (Terang ↔ Gelap), 4 KPI Hybrid (68,3% rev, 55,6% VIP pasif), radio Sorot Fokus Segmen, dan 3 grafik makro reaktif.", TEAL),
+        ("Tab 2: Profil Segmen (Perilaku, Produk & Demografi)", "Heatmap berlabel Indonesia + Komposisi Produk, lalu pilih C2 Sultan → tunjukkan histogram usia persentase & Income Boxplot bebas outlier.", BLUE),
+        ("Tab 3: Rekomendasi Strategis (Prioritas & Playbook)", "Matriks prioritas alokasi anggaran & KPI target, serta playbook retensi (mitigasi dormancy Recency > 45 hari pada C1 & C2).", AMBER),
+        ("Tab 4: Simulasi Prediksi (Operasional)", "Uji 1-klik Preset C2 Sultan pada Live Predictor (RobustScaler → PCA → KMeans) beserta plot posisi pelanggan baru.", ORANGE),
     ]
     y_pos = 1.65
     for title_s, desc_s, col_s in demo_steps:
         _add_card(s7, 0.8, y_pos, 11.7, 1.15, title_s, desc_s, col_s)
         y_pos += 1.32
     _add_footer(s7, 7)
-    _add_notes(s7, "03:45–07:40 — Beralih ke jendela browser Streamlit untuk demo langsung ke-5 tab.")
+    _add_notes(s7, "03:45–07:40 — Beralih ke jendela browser Streamlit untuk demo langsung ke-4 tab bisnis.")
 
     # --- SLIDE 8: AKHIR CERITA — PETA AKSI ---
     s8 = prs.slides.add_slide(blank)
@@ -352,7 +352,7 @@ def build_pptx() -> str:
         "Evolusi Dashboard Streamlit",
         "• v1 Awal (main): https://absd-customer-seg.streamlit.app/\n\n"
         "• v2 Penugasan 2: https://customer-seg-after.streamlit.app/\n\n"
-        "• v3 UAS Final: Branch feat/uas-final-refactor (5-Tab Dual-Theme + Inferensia)",
+        "• v3 UAS Final: Branch feat/uas-final-refactor (4-Tab Bisnis Dual-Theme + Hybrid KPI)",
         TEAL,
     )
     _add_card(

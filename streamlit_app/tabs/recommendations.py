@@ -1,5 +1,5 @@
 """
-recommendations.py — Tab 4: Rekomendasi Strategis (AKHIR CERITA — PETA AKSI).
+recommendations.py — Tab 3: Rekomendasi Strategis (AKHIR CERITA — PETA AKSI).
 
 Menyajikan rencana aksi bisnis berbasis profil segmen dan temuan inferensia,
 termasuk mitigasi dormancy pada C1/C2 (implikasi Recency p = 0,956), pilar manajemen,
@@ -53,7 +53,7 @@ def _render_strategy_card(
 
 
 def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
-    """Merender konten Tab 4: Rekomendasi Strategis."""
+    """Merender konten Tab 3: Rekomendasi Strategis."""
     st.caption(
         "Matriks prioritas alokasi fokus dan panduan taktis pemasaran, retensi, serta omnichannel untuk tiap segmen."
     )
