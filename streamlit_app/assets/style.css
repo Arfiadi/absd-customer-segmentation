@@ -135,30 +135,96 @@ html, body, .stApp {
     font-size: 1.45rem !important;
 }
 
-/* Tab bar styling */
-.stTabs [data-baseweb="tab-list"] {
-    gap: 6px;
-    background: var(--bg-card-alt);
-    border: 1px solid var(--border-subtle);
-    border-radius: 10px;
-    padding: 5px;
-    width: 100%;
+/* Tab bar styling (proportional equal-width 4-tab layout + clean focus) */
+.stTabs [data-baseweb="tab-list"],
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+    display: flex !important;
+    width: 100% !important;
+    gap: 8px !important;
+    background: var(--bg-card-alt) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 10px !important;
+    padding: 6px !important;
+    box-sizing: border-box !important;
 }
-.stTabs [data-baseweb="tab"] {
-    flex: 1 1 0px;
-    text-align: center;
-    justify-content: center;
-    border-radius: 8px;
-    padding: 10px 14px;
-    font-weight: 600;
-    font-size: 0.92rem;
+.stTabs [data-baseweb="tab"],
+[data-testid="stTabs"] [data-baseweb="tab"],
+.stTabs button[role="tab"],
+[data-testid="stTabs"] button[role="tab"] {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    height: auto !important;
+    min-height: 44px !important;
+    padding: 10px 16px !important;
+    margin: 0 !important;
+    border-radius: 8px !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
     color: var(--text-secondary) !important;
-    transition: all 0.18s ease;
+    font-weight: 600 !important;
+    font-size: 0.92rem !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+    outline: none !important;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease !important;
 }
-.stTabs [aria-selected="true"] {
+.stTabs [data-baseweb="tab"] [data-testid="stMarkdownContainer"],
+[data-testid="stTabs"] [data-baseweb="tab"] [data-testid="stMarkdownContainer"],
+.stTabs [data-baseweb="tab"] p,
+[data-testid="stTabs"] [data-baseweb="tab"] p {
+    margin: 0 !important;
+    width: 100% !important;
+    text-align: center !important;
+    font-size: 0.92rem !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+}
+.stTabs [data-baseweb="tab"]:hover,
+[data-testid="stTabs"] [data-baseweb="tab"]:hover {
     background: var(--bg-card) !important;
     color: var(--text-primary) !important;
+}
+.stTabs [data-baseweb="tab"][aria-selected="true"],
+[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"] {
+    background: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-strong) !important;
     border-bottom: 2px solid var(--accent) !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14) !important;
+}
+.stTabs [data-baseweb="tab"]:focus:not(:focus-visible),
+[data-testid="stTabs"] [data-baseweb="tab"]:focus:not(:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
+}
+.stTabs [data-baseweb="tab"]:focus-visible,
+[data-testid="stTabs"] [data-baseweb="tab"]:focus-visible {
+    outline: 2px solid var(--accent) !important;
+    outline-offset: -2px !important;
+    box-shadow: none !important;
+}
+.stTabs [data-baseweb="tab-highlight"],
+[data-testid="stTabs"] [data-baseweb="tab-highlight"],
+.stTabs [data-baseweb="tab-border"],
+[data-testid="stTabs"] [data-baseweb="tab-border"] {
+    display: none !important;
+}
+@media (max-width: 768px) {
+    .stTabs [data-baseweb="tab-list"],
+    [data-testid="stTabs"] [data-baseweb="tab-list"] {
+        flex-wrap: wrap !important;
+    }
+    .stTabs [data-baseweb="tab"],
+    [data-testid="stTabs"] [data-baseweb="tab"],
+    .stTabs button[role="tab"],
+    [data-testid="stTabs"] button[role="tab"] {
+        flex: 1 1 calc(50% - 8px) !important;
+        white-space: normal !important;
+    }
 }
 
 /* Responsive strategy cards (no fixed height clipping) */
@@ -258,9 +324,6 @@ button[kind="secondary"]:hover,
 [data-baseweb="select"] span,
 [data-baseweb="select"] div {
     color: var(--text-primary) !important;
-}
-.stTabs [data-baseweb="tab-highlight"] {
-    background-color: var(--accent) !important;
 }
 
 [data-testid="stAlert"],
