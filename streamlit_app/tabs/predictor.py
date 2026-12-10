@@ -228,6 +228,7 @@ def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
                         theme_mode=theme_mode,
                     ),
                     use_container_width=True,
+                    theme=None,
                 )
         else:
             st.error("❌ Terjadi kendala pada pemrosesan input. Periksa kembali rentang nilai numerik Anda.")

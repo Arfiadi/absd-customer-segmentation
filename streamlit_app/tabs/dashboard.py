@@ -132,15 +132,18 @@ def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
         st.plotly_chart(
             create_cluster_bar(df, focus_clusters=focus_clusters, theme_mode=theme_mode),
             use_container_width=True,
+            theme=None,
         )
     with dist_cols[1]:
         st.plotly_chart(
             create_revenue_bar(df, focus_clusters=focus_clusters, theme_mode=theme_mode),
             use_container_width=True,
+            theme=None,
         )
 
     # --- Row 3: Value vs Engagement Scatter (reaktif penuh terhadap focus_clusters) ---
     st.plotly_chart(
         create_value_engagement_scatter(df, focus_clusters=focus_clusters, theme_mode=theme_mode),
         use_container_width=True,
+        theme=None,
     )

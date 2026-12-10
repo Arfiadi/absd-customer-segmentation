@@ -34,18 +34,32 @@ def _apply_defaults(fig: go.Figure, theme_mode: str = "dark", **overrides) -> go
     if "title" in overrides and isinstance(overrides["title"], dict):
         overrides["title"] = {**default_title, **overrides["title"]}
 
+    default_axis_title_font = dict(size=12, color=theme["text_primary"])
     default_xaxis = dict(
         tickfont=dict(size=11, color=theme["text_secondary"]),
-        title_font=dict(size=12, color=theme["text_primary"]),
+        title=dict(font=default_axis_title_font),
     )
     default_yaxis = dict(
         tickfont=dict(size=11, color=theme["text_secondary"]),
-        title_font=dict(size=12, color=theme["text_primary"]),
+        title=dict(font=default_axis_title_font),
     )
-    if "xaxis" in overrides and isinstance(overrides["xaxis"], dict):
-        overrides["xaxis"] = {**default_xaxis, **overrides["xaxis"]}
-    if "yaxis" in overrides and isinstance(overrides["yaxis"], dict):
-        overrides["yaxis"] = {**default_yaxis, **overrides["yaxis"]}
+    for axis_key, default_axis in (("xaxis", default_xaxis), ("yaxis", default_yaxis)):
+        if axis_key in overrides and isinstance(overrides[axis_key], dict):
+            axis_ov = overrides[axis_key]
+            merged = {**default_axis, **axis_ov}
+            if isinstance(axis_ov.get("tickfont"), dict):
+                merged["tickfont"] = {**default_axis["tickfont"], **axis_ov["tickfont"]}
+            title_val = axis_ov.get("title")
+            title_font_ov = axis_ov.get("title_font") if isinstance(axis_ov.get("title_font"), dict) else {}
+            if isinstance(title_val, str):
+                merged["title"] = dict(text=title_val, font={**default_axis_title_font, **title_font_ov})
+            elif isinstance(title_val, dict):
+                merged_font = {**default_axis_title_font, **title_font_ov, **(title_val.get("font") or {})}
+                merged["title"] = {**title_val, "font": merged_font}
+            elif title_font_ov:
+                merged["title"] = dict(font={**default_axis_title_font, **title_font_ov})
+            merged.pop("title_font", None)
+            overrides[axis_key] = merged
 
     defaults = dict(
         template="plotly_white" if theme_mode == "light" else "plotly_dark",
@@ -311,7 +325,7 @@ def create_value_engagement_scatter(
         xaxis=dict(
             title="Rata-rata Frekuensi Transaksi (x)",
             gridcolor=theme["grid"],
-            range=[-1, max_x + 5],
+            range=[0, max_x + 4],
             zeroline=True,
             zerolinecolor=theme["zero_line"],
             tickfont=dict(size=11),

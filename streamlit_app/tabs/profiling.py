@@ -88,8 +88,8 @@ def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
     )
 
     st.markdown("#### Perbandingan Makro Antar-Segmen")
-    st.plotly_chart(create_cluster_heatmap(df, theme_mode=theme_mode), use_container_width=True)
-    st.plotly_chart(create_product_composition_bar(df, theme_mode=theme_mode), use_container_width=True)
+    st.plotly_chart(create_cluster_heatmap(df, theme_mode=theme_mode), use_container_width=True, theme=None)
+    st.plotly_chart(create_product_composition_bar(df, theme_mode=theme_mode), use_container_width=True, theme=None)
 
     st.markdown("---")
     st.markdown("### Pilih Segmen untuk Analisis Mendalam")
@@ -113,17 +113,18 @@ def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:
     st.markdown("---")
     chart_cols = st.columns(2)
     with chart_cols[0]:
-        st.plotly_chart(create_behavioral_bar(df, selected_id, theme_mode=theme_mode), use_container_width=True)
+        st.plotly_chart(create_behavioral_bar(df, selected_id, theme_mode=theme_mode), use_container_width=True, theme=None)
     with chart_cols[1]:
-        st.plotly_chart(create_spending_breakdown(df, selected_id, theme_mode=theme_mode), use_container_width=True)
+        st.plotly_chart(create_spending_breakdown(df, selected_id, theme_mode=theme_mode), use_container_width=True, theme=None)
 
     demo_cols = st.columns(2)
     with demo_cols[0]:
-        st.plotly_chart(create_age_distribution(df, selected_id, theme_mode=theme_mode), use_container_width=True)
+        st.plotly_chart(create_age_distribution(df, selected_id, theme_mode=theme_mode), use_container_width=True, theme=None)
     with demo_cols[1]:
-        st.plotly_chart(create_education_bar(df, selected_id, theme_mode=theme_mode), use_container_width=True)
+        st.plotly_chart(create_education_bar(df, selected_id, theme_mode=theme_mode), use_container_width=True, theme=None)
 
     st.plotly_chart(
         create_income_boxplot(df, selected_cluster=selected_id, theme_mode=theme_mode),
         use_container_width=True,
+        theme=None,
     )
