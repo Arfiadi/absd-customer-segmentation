@@ -36,10 +36,12 @@ def _apply_defaults(fig: go.Figure, theme_mode: str = "dark", **overrides) -> go
 
     default_axis_title_font = dict(size=12, color=theme["text_primary"])
     default_xaxis = dict(
+        automargin=True,
         tickfont=dict(size=11, color=theme["text_secondary"]),
         title=dict(font=default_axis_title_font),
     )
     default_yaxis = dict(
+        automargin=True,
         tickfont=dict(size=11, color=theme["text_secondary"]),
         title=dict(font=default_axis_title_font),
     )
@@ -326,17 +328,21 @@ def create_value_engagement_scatter(
             title="Rata-rata Frekuensi Transaksi (x)",
             gridcolor=theme["grid"],
             range=[0, max_x + 4],
+            showline=True,
+            linecolor=theme["zero_line"],
             zeroline=True,
             zerolinecolor=theme["zero_line"],
-            tickfont=dict(size=11),
+            tickfont=dict(size=11, color=theme["text_secondary"]),
         ),
         yaxis=dict(
             title="Rata-rata Pengeluaran ($)",
             gridcolor=theme["grid"],
             range=[0, max_y * 1.34],
+            showline=True,
+            linecolor=theme["zero_line"],
             zeroline=True,
             zerolinecolor=theme["zero_line"],
-            tickfont=dict(size=11),
+            tickfont=dict(size=11, color=theme["text_secondary"]),
         ),
         height=360,
         margin=dict(l=54, r=32, t=76, b=46),
@@ -865,8 +871,15 @@ def create_income_boxplot(
             "<br><span style='font-size:12px;color:" + theme["text_secondary"] + "'>"
             "Distribusi pendapatan tahunan ($) setelah pembersihan anomali ekstrem (N = " + f"{len(df):,}" + ")</span>"
         ),
-        yaxis=dict(title="Pendapatan Tahunan ($)", gridcolor=theme["grid"], tickfont=dict(size=11)),
-        xaxis=dict(title="", tickfont=dict(size=11)),
+        yaxis=dict(
+            title="Pendapatan Tahunan ($)",
+            gridcolor=theme["grid"],
+            tickfont=dict(size=11, color=theme["text_secondary"]),
+        ),
+        xaxis=dict(
+            title="",
+            tickfont=dict(size=11, color=theme["text_primary"]),
+        ),
         height=350,
         margin=dict(l=54, r=24, t=76, b=36),
     )

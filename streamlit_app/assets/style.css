@@ -443,6 +443,16 @@ button[kind="secondary"]:hover,
     border-bottom: none;
 }
 
+/* Plotly axis ticks & titles safeguard for Dual-Theme (Light/Dark WCAG AA) */
+[data-testid="stPlotlyChart"] .xtick text,
+[data-testid="stPlotlyChart"] .ytick text {
+    fill: var(--text-secondary) !important;
+}
+[data-testid="stPlotlyChart"] .xtitle,
+[data-testid="stPlotlyChart"] .ytitle {
+    fill: var(--text-primary) !important;
+}
+
 /* Divider */
 hr {
     border-color: var(--border-subtle) !important;
