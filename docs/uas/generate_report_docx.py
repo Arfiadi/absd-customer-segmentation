@@ -193,8 +193,9 @@ def build_docx() -> str:
     r_id.font.color.rgb = DARK_TEXT
     doc.add_page_break()
 
-    # --- BAB 1: PENDAHULUAN (AWAL CERITA) ---
-    _add_heading(doc, "1. PENDAHULUAN (AWAL CERITA)", level=1)
+    # --- BAGIAN 2a: PENDAHULUAN, DATA, INFERENSIA & HASIL DASHBOARD ---
+    _add_heading(doc, "BAGIAN 2a — PENDAHULUAN, DATA, ANALISIS INFERENSIA & HASIL DASHBOARD", level=1)
+    _add_heading(doc, "2a.1 Pendahuluan (Awal Cerita — Who, What, How & The Big Idea)", level=2)
     _add_para(
         doc,
         "Perusahaan ritel berbasis omnichannel sering menerapkan promosi diskon secara merata ke seluruh basis pelanggan. "
@@ -213,8 +214,8 @@ def build_docx() -> str:
         fill_hex="EFF6FF",
     )
 
-    # --- BAB 2: DATA & METODOLOGI ---
-    _add_heading(doc, "2. DATA YANG DIGUNAKAN & METODOLOGI PEMBERSIHAN", level=1)
+    # --- 2a.2 DATA & METODOLOGI ---
+    _add_heading(doc, "2a.2 Data yang Digunakan & Metodologi Pembersihan", level=2)
     _add_para(
         doc,
         "Dataset berasal dari data kampanye pemasaran pelanggan ritel (marketing_campaign.csv) dengan 2.240 baris mentah. "
@@ -253,8 +254,8 @@ def build_docx() -> str:
     )
     _add_figure(doc, "fig1_populasi_vs_revenue.png", "Gambar 1. Kesenjangan porsi populasi vs kontribusi pendapatan antar segmen (N = 2.213).")
 
-    # --- BAB 3: ANALISIS INFERENSIA (TENGAH CERITA) ---
-    _add_heading(doc, "3. HASIL ANALISIS INFERENSIA (TENGAH CERITA)", level=1)
+    # --- 2a.3 ANALISIS INFERENSIA (TENGAH CERITA) ---
+    _add_heading(doc, "2a.3 Hasil Analisis Inferensia (Tengah Cerita)", level=2)
     _add_para(
         doc,
         "Untuk menguji apakah perbedaan karakteristik keempat klaster bermakna secara statistik, dilakukan uji prasyarat pada 14 fitur numerik. "
@@ -289,7 +290,7 @@ def build_docx() -> str:
         fill_hex="FFF7ED",
     )
 
-    _add_heading(doc, "3.1 Uji Asosiasi Kategorik (Chi-Square) & Korelasi Rank Spearman", level=2)
+    _add_heading(doc, "Uji Asosiasi Kategorik (Chi-Square) & Korelasi Rank Spearman", level=3)
     chi_rows = []
     for _, r in chi_df.iterrows():
         p_eff = "< 0,001" if r["p_Efektif"] < 0.001 else f"{r['p_Efektif']:.3f}"
@@ -323,8 +324,8 @@ def build_docx() -> str:
         italic=True,
     )
 
-    # --- BAB 4: EVALUASI & PERBAIKAN DASHBOARD (SUB-CPMK.4) ---
-    _add_heading(doc, "4. EVALUASI PENUGASAN 2 & HASIL PERBAIKAN DASHBOARD (SUB-CPMK.4)", level=1)
+    # --- 2a.4 HASIL DASHBOARD & EVALUASI (SUB-CPMK.4) ---
+    _add_heading(doc, "2a.4 Hasil Dashboard & Evaluasi Penugasan 2 → UAS (Sub-CPMK.4)", level=2)
     _add_para(
         doc,
         "Pada Penugasan 2 sebelumnya, perbaikan difokuskan pada Storytelling with Data Bab 1–2 (menambahkan Big Idea Banner dan mengganti Treemap, Bubble, serta Snake Plot). "
@@ -344,12 +345,12 @@ def build_docx() -> str:
         [
             "Aesthetics",
             "Margin atas grafik tidak sejajar (t=50/70/80); heatmap 18 baris sesak; kartu strategi height tetap 260px; banner teks panjang & tumpang-tindih konten antar-tab.",
-            "Tinggi & margin per baris diseragamkan; heatmap dikelompokkan tematik (height=560); kartu strategi responsif; struktur dirampingkan menjadi 4 tab non-tumpang-tindih.",
+            "Tinggi & margin per baris diseragamkan; heatmap dikelompokkan tematik (height=560); kartu strategi responsif; struktur dirampingkan menjadi 4 tab proporsional tanpa angka (Ringkasan Eksekutif, Profil Segmen, Rekomendasi Strategis, Pemetaan Segmen).",
         ],
         [
             "Acceptance",
             "Klaim banner Tugas 2 keliru menulis '>80%' revenue (aktual: 68,27%); data_loader.py meloloskan 3 outlier ekstrem ($666.666 & usia >114); KPI awal hanya statistik deskriptif tanpa leading/counter-metric; input predictor manual 21 field.",
-            "Angka dihitung dinamis (N = 2.213); parity filter outlier notebook; upgrade 4 KPI Hybrid Tab 1 (Total Pendapatan $1.34M / 68,3% C1-C2, Pelanggan Valid 2.213, Leading Risk VIP Pasif 55,6%, Counter-Metric Diskon VIP 8,3%); uji inferensia dipisah ke Laporan/PPT agar dashboard fokus bisnis; 4 Preset 1-klik.",
+            "Angka dihitung dinamis (N = 2.213); parity filter outlier notebook; upgrade 4 KPI Hybrid (Total Pendapatan $1.34M / 68,3% C1-C2, Pelanggan Valid 2.213, Leading Risk VIP Pasif 55,6%, Counter-Metric Diskon VIP 8,3%); uji inferensia dipisah ke Laporan/PPT agar dashboard fokus bisnis; 4 Preset 1-klik.",
         ],
     ]
     _add_styled_table(doc, ["Prinsip Desain", "Evaluasi Dashboard Penugasan 2 (Before)", "Perbaikan Versi UAS (After)"], eval_rows)
@@ -358,28 +359,33 @@ def build_docx() -> str:
     _add_figure(doc, "fig4_income_spent_boxplot.png", "Gambar 5. Distribusi Pendapatan dan Total Pengeluaran setelah pembersihan outlier ekstrem $666.666.")
     _add_callout(
         doc,
-        "[SLOT SCREENSHOT LIVE DASHBOARD UAS — TAB 1 HINGGA TAB 4]",
-        "Tempelkan tangkapan layar aplikasi Streamlit final (Mode Gelap / Mode Terang) untuk Tab 1 (Ringkasan Eksekutif), Tab 2 (Profil Segmen), Tab 3 (Rekomendasi Strategis), dan Tab 4 (Pemetaan Segmen) sebelum mengonversi laporan ke PDF.",
+        "[SLOT SCREENSHOT LIVE DASHBOARD UAS — 4 TAB UTAMA]",
+        "Tempelkan tangkapan layar aplikasi Streamlit final (Mode Gelap / Mode Terang) untuk tab Ringkasan Eksekutif, Profil Segmen, Rekomendasi Strategis, dan Pemetaan Segmen sebelum mengonversi laporan ke PDF.",
         fill_hex="F8FAFC",
     )
 
-    # --- BAB 5: REKOMENDASI STRATEGIS (AKHIR CERITA) ---
-    _add_heading(doc, "5. REKOMENDASI STRATEGIS & PENUTUP (AKHIR CERITA)", level=1)
+    # --- 2a.5 REKOMENDASI STRATEGIS (AKHIR CERITA) ---
+    _add_heading(doc, "2a.5 Rekomendasi Strategis & Penutup (Akhir Cerita)", level=2)
     _add_bullet(doc, "1. Lindungi Mesin Profit (C1 & C2 — 68,3% Revenue): ", "Prioritaskan layanan personal toko fisik, katalog premium, dan paket bundling Wine & Daging tanpa diskon umum; aktifkan pemicu re-engagement proaktif bila Recency > 45 hari.")
     _add_bullet(doc, "2. Optimalkan Volume & Stok (C3 — 24,1% Revenue): ", "Salurkan kupon diskon terarah untuk produk konsumsi cepat dan paket rumah tangga dengan anak remaja guna menjaga perputaran stok.")
     _add_bullet(doc, "3. Efisiensi Biaya Akuisisi (C0 — 45,9% Populasi, 7,6% Revenue): ", "Pangkas belanja iklan berbayar mahal; gunakan otomatisasi email edukatif berbiaya rendah untuk mengonversi pengunjung website menjadi pembeli awal produk esensial.")
 
-    # --- BAB 6: LINK DASHBOARD, TOOLS, VIDEO, PPT ---
-    _add_heading(doc, "6. TAUTAN DELIVERABLES & KETERANGAN TOOLS (POIN 2b, 2c, 2d)", level=1)
+    # --- BAGIAN 2b, 2c, 2d: LINK DASHBOARD, TOOLS, VIDEO, PPT ---
+    _add_heading(doc, "BAGIAN 2b — LINK DASHBOARD & KETERANGAN TOOLS (POIN 2b)", level=1)
     _add_bullet(doc, "Link Dashboard v1 (Sebelum Penugasan 2): ", "https://absd-customer-seg.streamlit.app/")
     _add_bullet(doc, "Link Dashboard v2 (Sesudah Penugasan 2 — SWD Bab 1–2): ", "https://customer-seg-after.streamlit.app/")
     _add_bullet(doc, "Link Dashboard v3 (Perbaikan UAS Final — feat/uas-final-refactor): ", "[ISI LINK STREAMLIT COMMUNITY CLOUD VERSI UAS FINAL]")
-    _add_bullet(doc, "Keterangan Tools Dashboard: ", "Python 3.13, Streamlit (framework web interaktif), Plotly (grafik interaktif Dual-Theme), Scikit-Learn (pipeline RobustScaler + PCA + K-Means), SciPy (analisis inferensia non-parametrik & Chi-Square), Pandas & NumPy, serta Streamlit Community Cloud.")
-    _add_bullet(doc, "Link Video Presentasi (<= 10 Menit) [Poin 2c]: ", "[ISI LINK VIDEO YOUTUBE / GOOGLE DRIVE — DURASI ~8 MENIT 30 DETIK]")
-    _add_bullet(doc, "Materi Presentasi PPT [Poin 2d]: ", "Terlampir pada file Presentasi_UAS_Customer_Segmentation.pptx (9 slide 16:9).")
+    _add_bullet(doc, "Keterangan Tools Dashboard: ", "Python 3.13, Streamlit (framework web interaktif 1.44+), Plotly (grafik interaktif Dual-Theme), Scikit-Learn (pipeline RobustScaler + PCA + K-Means), SciPy (analisis inferensia non-parametrik & Chi-Square), Pandas & NumPy, serta Streamlit Community Cloud.")
 
-    # --- BAB 7: PROYEK KELOMPOK (SOAL 3a-3e) ---
-    _add_heading(doc, "7. JAWABAN PROYEK KELOMPOK (SOAL 3a–3e — 30 POIN)", level=1)
+    _add_heading(doc, "BAGIAN 2c — LINK VIDEO PRESENTASI <= 10 MENIT (POIN 2c)", level=1)
+    _add_bullet(doc, "Link Video Presentasi (<= 10 Menit): ", "[ISI LINK VIDEO YOUTUBE / GOOGLE DRIVE — HYBRID PPT CANVA 12 SLIDE + LIVE DEMO 4 TAB (~8 MENIT 30 DETIK)]")
+
+    _add_heading(doc, "BAGIAN 2d — PPT / POSTER (POIN 2d)", level=1)
+    _add_bullet(doc, "Link Desain PPT Canva (12 Slide Executive Light, 16:9): ", "https://canva.link/p1fwe3p4z3vxfmk")
+    _add_bullet(doc, "File Ekspor PPTX Canva & Cadangan: ", "docs/uas/Presentasi_UAS_Canva_12Slide.pptx (ekspor langsung Canva 12 slide) & Presentasi_UAS_Customer_Segmentation.pptx.")
+
+    # --- SOAL 3: PROYEK KELOMPOK (SOAL 3a-3e) ---
+    _add_heading(doc, "SOAL 3 — REFLEKSI PROYEK KELOMPOK (3a–3e — 30 POIN)", level=1)
     _add_callout(
         doc,
         "Panduan Pengisian Bagian 3a–3e (Silakan Lengkapi Sebelum Pengumpulan)",
@@ -396,8 +402,13 @@ def build_docx() -> str:
         fill_hex="FEFCE8",
     )
 
-    doc.save(DOCX_PATH)
-    return DOCX_PATH
+    try:
+        doc.save(DOCX_PATH)
+        return DOCX_PATH
+    except PermissionError:
+        fallback_path = os.path.join(BASE_DIR, "Laporan_UAS_Presentasi_Data_Final.docx")
+        doc.save(fallback_path)
+        return fallback_path
 
 
 if __name__ == "__main__":
