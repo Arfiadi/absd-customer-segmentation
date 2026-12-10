@@ -90,7 +90,7 @@ def _render_prediction_result(cluster_id: int, theme_mode: str) -> None:
     st.markdown(f"<h4 style='color:{c_color};'>🎯 Rekomendasi Tindakan Prioritas</h4>", unsafe_allow_html=True)
     for action in persona["marketing_playbook"]:
         st.markdown(f"- {action}")
-    st.caption("Lihat strategi retensi & pendekatan omnichannel lengkap pada Tab 3: Rekomendasi Strategis.")
+    st.caption("Lihat strategi retensi & pendekatan omnichannel lengkap pada tab Rekomendasi Strategis.")
 
 
 def render(df: pd.DataFrame, theme_mode: str = "dark") -> None:

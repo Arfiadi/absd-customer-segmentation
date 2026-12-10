@@ -135,22 +135,28 @@ html, body, .stApp {
     font-size: 1.45rem !important;
 }
 
-/* Tab bar styling (proportional equal-width 4-tab layout + clean focus) */
+/* Tab bar styling (dual-compat: Streamlit 1.44 BaseWeb & Streamlit 1.59+ react-aria-components) */
+.stTabs [role="tablist"],
+[data-testid="stTabs"] [role="tablist"],
 .stTabs [data-baseweb="tab-list"],
 [data-testid="stTabs"] [data-baseweb="tab-list"] {
     display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
     width: 100% !important;
     gap: 8px !important;
     background: var(--bg-card-alt) !important;
     border: 1px solid var(--border-subtle) !important;
     border-radius: 10px !important;
     padding: 6px !important;
+    margin-bottom: 12px !important;
     box-sizing: border-box !important;
 }
+.stTabs [role="tab"],
+[data-testid="stTabs"] [role="tab"],
+[data-testid="stTab"],
 .stTabs [data-baseweb="tab"],
-[data-testid="stTabs"] [data-baseweb="tab"],
-.stTabs button[role="tab"],
-[data-testid="stTabs"] button[role="tab"] {
+[data-testid="stTabs"] [data-baseweb="tab"] {
     flex: 1 1 0% !important;
     min-width: 0 !important;
     display: flex !important;
@@ -168,26 +174,50 @@ html, body, .stApp {
     font-weight: 600 !important;
     font-size: 0.92rem !important;
     white-space: nowrap !important;
+    cursor: pointer !important;
     box-shadow: none !important;
     outline: none !important;
     transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease !important;
 }
-.stTabs [data-baseweb="tab"] [data-testid="stMarkdownContainer"],
-[data-testid="stTabs"] [data-baseweb="tab"] [data-testid="stMarkdownContainer"],
-.stTabs [data-baseweb="tab"] p,
-[data-testid="stTabs"] [data-baseweb="tab"] p {
+.stTabs [role="tab"] *,
+[data-testid="stTabs"] [role="tab"] *,
+[data-testid="stTab"] *,
+.stTabs [data-baseweb="tab"] *,
+[data-testid="stTabs"] [data-baseweb="tab"] * {
+    color: var(--text-secondary) !important;
     margin: 0 !important;
-    width: 100% !important;
     text-align: center !important;
     font-size: 0.92rem !important;
     font-weight: 600 !important;
     line-height: 1.3 !important;
 }
+.stTabs [role="tab"] [data-testid="stMarkdownContainer"],
+[data-testid="stTabs"] [role="tab"] [data-testid="stMarkdownContainer"],
+[data-testid="stTab"] [data-testid="stMarkdownContainer"],
+.stTabs [data-baseweb="tab"] [data-testid="stMarkdownContainer"],
+[data-testid="stTabs"] [data-baseweb="tab"] [data-testid="stMarkdownContainer"] {
+    width: 100% !important;
+}
+.stTabs [role="tab"]:hover,
+[data-testid="stTabs"] [role="tab"]:hover,
+[data-testid="stTab"]:hover,
 .stTabs [data-baseweb="tab"]:hover,
 [data-testid="stTabs"] [data-baseweb="tab"]:hover {
     background: var(--bg-card) !important;
     color: var(--text-primary) !important;
 }
+.stTabs [role="tab"]:hover *,
+[data-testid="stTabs"] [role="tab"]:hover *,
+[data-testid="stTab"]:hover *,
+.stTabs [data-baseweb="tab"]:hover *,
+[data-testid="stTabs"] [data-baseweb="tab"]:hover * {
+    color: var(--text-primary) !important;
+}
+.stTabs [role="tab"][aria-selected="true"],
+[data-testid="stTabs"] [role="tab"][aria-selected="true"],
+[data-testid="stTab"][aria-selected="true"],
+.stTabs [data-selected="true"],
+[data-testid="stTab"][data-selected="true"],
 .stTabs [data-baseweb="tab"][aria-selected="true"],
 [data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"] {
     background: var(--bg-card) !important;
@@ -196,11 +226,28 @@ html, body, .stApp {
     border-bottom: 2px solid var(--accent) !important;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14) !important;
 }
+.stTabs [role="tab"][aria-selected="true"] *,
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] *,
+[data-testid="stTab"][aria-selected="true"] *,
+.stTabs [data-selected="true"] *,
+[data-testid="stTab"][data-selected="true"] *,
+.stTabs [data-baseweb="tab"][aria-selected="true"] *,
+[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"] * {
+    color: var(--text-primary) !important;
+}
+.stTabs [role="tab"]:focus:not(:focus-visible),
+[data-testid="stTabs"] [role="tab"]:focus:not(:focus-visible),
+[data-testid="stTab"]:focus:not(:focus-visible),
 .stTabs [data-baseweb="tab"]:focus:not(:focus-visible),
 [data-testid="stTabs"] [data-baseweb="tab"]:focus:not(:focus-visible) {
     outline: none !important;
     box-shadow: none !important;
 }
+.stTabs [role="tab"]:focus-visible,
+[data-testid="stTabs"] [role="tab"]:focus-visible,
+[data-testid="stTab"]:focus-visible,
+[data-testid="stTab"][data-focus-visible="true"],
+.stTabs [data-focus-visible="true"],
 .stTabs [data-baseweb="tab"]:focus-visible,
 [data-testid="stTabs"] [data-baseweb="tab"]:focus-visible {
     outline: 2px solid var(--accent) !important;
@@ -214,14 +261,17 @@ html, body, .stApp {
     display: none !important;
 }
 @media (max-width: 768px) {
+    .stTabs [role="tablist"],
+    [data-testid="stTabs"] [role="tablist"],
     .stTabs [data-baseweb="tab-list"],
     [data-testid="stTabs"] [data-baseweb="tab-list"] {
         flex-wrap: wrap !important;
     }
+    .stTabs [role="tab"],
+    [data-testid="stTabs"] [role="tab"],
+    [data-testid="stTab"],
     .stTabs [data-baseweb="tab"],
-    [data-testid="stTabs"] [data-baseweb="tab"],
-    .stTabs button[role="tab"],
-    [data-testid="stTabs"] button[role="tab"] {
+    [data-testid="stTabs"] [data-baseweb="tab"] {
         flex: 1 1 calc(50% - 8px) !important;
         white-space: normal !important;
     }
@@ -274,6 +324,9 @@ html, body, .stApp {
 
 /* Inputs & widgets readability in both themes */
 [data-baseweb="select"] > div,
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stSelectbox"] [data-baseweb="select"] > div > div,
+[data-baseweb="select"] input,
 [data-testid="stNumberInput"] input {
     background-color: var(--bg-secondary) !important;
     color: var(--text-primary) !important;

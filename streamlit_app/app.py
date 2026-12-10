@@ -182,10 +182,10 @@ if "Cluster" not in df.columns:
 # 4-Tab Business & Operational Orchestration
 # ---------------------------------------------------------------------------
 tab1, tab2, tab3, tab4 = st.tabs([
-    "1. Ringkasan Eksekutif",
-    "2. Profil Segmen",
-    "3. Rekomendasi Strategis",
-    "4. Pemetaan Segmen",
+    "Ringkasan Eksekutif",
+    "Profil Segmen",
+    "Rekomendasi Strategis",
+    "Pemetaan Segmen",
 ])
 
 with tab1:
